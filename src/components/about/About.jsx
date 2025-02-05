@@ -41,7 +41,7 @@ const About = () => {
           </div>
           <p>
             I'm <strong>Khem Raj</strong>, a technology enthusiast...!
-            <br /><br /><i>"Smart-working and self-motivated individual dedicated towards achieving the best-quality outcomes"</i>
+            <br /><br /><i>"Smart-worker and self-motivated individual dedicated towards achieving the best-quality outcomes"</i>
           </p>
           <a href="#contact" className="btn btn-primary">
             Let's Talk

@@ -36,7 +36,7 @@ const Header = () => {
               autoStart: true,
               loop: true,
               delay: 40,
-              strings: ["A Learner", "A Blogger", "A Freelancer"],
+              strings: ["ML Engineer", "A Learner", "A Blogger", "A Freelancer"],
             }}
           />
         </div>
