@@ -39,7 +39,7 @@ const Portfolio = () => {
               GitHub
             </a>
             <a
-              href="https://leapfrog-note-taking-app-fbh2fqaqdqd0b6aj.eastasia-01.azurewebsites.net/"
+              href="http://leapfrog-note-taker.khemrajshrestha.com.np"
               className="btn btn-primary"
               target="_blank"
             >
