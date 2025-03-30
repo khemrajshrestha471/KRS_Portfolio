@@ -39,7 +39,7 @@ const Portfolio = () => {
               GitHub
             </a>
             <a
-              href="http://leapfrog-note-taker.khemrajshrestha.com.np"
+              href="http://notex.khemrajshrestha.com.np/"
               className="btn btn-primary"
               target="_blank"
             >
