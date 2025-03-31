@@ -23,28 +23,27 @@ const Experience = () => {
           <ul className="experience__list">
             <li>
               <BiCheck className="experience__list-icon" />
-              <p data-aos="fade-right">Languages :- C/C++, Python, PHP, HTML, CSS, JavaScript...</p>
+              <p data-aos="fade-right"><b>Languages :-</b> JavaScript/TypeScript, C/C++ (OOP), Python, PHP, SQL ...</p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
               <p data-aos="fade-right">
-                Library / Frameworks :- React, NextJs, Bootstrap, jQuery, Wordpress...
+                <b>Library / Frameworks :-</b> React, Next.Js, MERN, Django, Bootstrap, jQuery, Wordpress, Firebase, Shad cn, Figma ...
               </p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
               <p data-aos="fade-right">
-                Tools :- GIT & GitHub, API's, Arduino, Docker, Kubernetes,
-                NodeJS...
+                <b>Tools :-</b> GIT & GitHub, AWS SQS, Celery, API's, Arduino, Docker, CI/CD, Prometheus, Redis, GitHub Action ...
               </p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
-              <p data-aos="fade-right">Platform :- Windows, Google Cloud, Microsoft Azure...</p>
+              <p data-aos="fade-right"><b>Platform :-</b> Windows, Linux, Virtual Machine, Google Cloud, Microsoft Azure, AWS ...</p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
-              <p data-aos="fade-right">Databases :- MySQL, MongoDB...</p>
+              <p data-aos="fade-right"><b>Databases :-</b> MySQL, MongoDB, Postgresql, Dbeaver ...</p>
             </li>
           </ul>
         </article>
@@ -65,11 +64,27 @@ const Experience = () => {
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
+              <p>Creativity,</p>
+            </li>
+            <li>
+              <BiCheck className="experience__list-icon" />
+              <p>Confidence,</p>
+            </li>
+            <li>
+              <BiCheck className="experience__list-icon" />
+              <p>Patience,</p>
+            </li>
+            <li>
+              <BiCheck className="experience__list-icon" />
               <p>Punctuality,</p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
               <p>Teamwork and collaboration,</p>
+            </li>
+            <li>
+              <BiCheck className="experience__list-icon" />
+              <p>Networking,</p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
@@ -82,11 +97,19 @@ const Experience = () => {
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
+              <p>Open-Mindedness,</p>
+            </li>
+            <li>
+              <BiCheck className="experience__list-icon" />
               <p>Self-Improvement,</p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />
               <p>Positive Attitude,</p>
+            </li>
+            <li>
+              <BiCheck className="experience__list-icon" />
+              <p>Conflict Resolution,</p>
             </li>
             <li>
               <BiCheck className="experience__list-icon" />

@@ -34,7 +34,7 @@ const Footer = () => {
       </div>
 
       <div className="footer__copyright">
-        <small>Copyright &copy; KHEMRAJ SHRESTHA 2023 | All rights reserved</small>
+        <small>Copyright &copy; KHEM RAJ SHRESTHA 2023 | All rights reserved</small>
       </div>
 
     </footer>
