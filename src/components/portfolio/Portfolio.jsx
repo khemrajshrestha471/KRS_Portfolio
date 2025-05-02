@@ -9,7 +9,7 @@ import IMG5 from "../../assets/note-taking.jpg";
 import IMG6 from "../../assets/proctoring.jpg";
 import IMG7 from "../../assets/audio-classification.png";
 import IMG8 from "../../assets/emis.png";
-import IMG9 from "../../assets/weather.jpg";
+import IMG9 from "../../assets/document-classification.jpg";
 
 import Aos from "aos";
 import "aos/dist/aos.css";
@@ -24,6 +24,29 @@ const Portfolio = () => {
       <h5>My Recent Work</h5>
       <h2 className="blink">Creativity</h2>
       <div className="container portfolio__container">
+
+      <article className="portfolio__item" data-aos="flip-left">
+          <div className="portfolio__item-image">
+            <img src={IMG9} alt="" height={210} />
+          </div>
+          <h3>Document Classification with OCR</h3>
+          <div className="portfolio__item-cta">
+            <a
+              href="https://github.com/khemrajshrestha471/Documents-Classify-GlobalIME"
+              className="btn"
+              target="_blank"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://youtu.be/ScX2yj_w05k"
+              className="btn btn-primary"
+              target="_blank"
+            >
+              Live Demo
+            </a>
+          </div>
+        </article>
 
         <article className="portfolio__item" data-aos="flip-down">
           <div className="portfolio__item-image">
@@ -50,7 +73,7 @@ const Portfolio = () => {
 
         <article
           className="portfolio__item"
-          data-aos="flip-left"
+          data-aos="flip-up"
           data-aos-anchor-placement="center-bottom"
         >
           <div className="portfolio__item-image">
@@ -77,7 +100,7 @@ const Portfolio = () => {
 
         <article
           className="portfolio__item"
-          data-aos="flip-up"
+          data-aos="flip-down"
           data-aos-anchor-placement="center-bottom"
         >
           <div className="portfolio__item-image">
@@ -102,7 +125,7 @@ const Portfolio = () => {
           </div>
         </article>
 
-        <article className="portfolio__item" data-aos="flip-up">
+        <article className="portfolio__item" data-aos="flip-right">
           <div className="portfolio__item-image">
             <img src={IMG6} alt="" height={210} />
           </div>
@@ -148,7 +171,7 @@ const Portfolio = () => {
           </div>
         </article>
 
-        <article className="portfolio__item" data-aos="flip-down">
+        <article className="portfolio__item" data-aos="flip-left">
           <div className="portfolio__item-image">
             <img src={IMG8} alt="" height={210} />
           </div>
@@ -172,7 +195,7 @@ const Portfolio = () => {
           </div>
         </article>
 
-        <article className="portfolio__item" data-aos="flip-left">
+        <article className="portfolio__item" data-aos="flip-down">
           <div className="portfolio__item-image">
             <img src={IMG2} alt="" height={210} />
           </div>
@@ -195,7 +218,7 @@ const Portfolio = () => {
           </div>
         </article>
 
-        <article className="portfolio__item" data-aos="flip-left">
+        <article className="portfolio__item" data-aos="flip-up">
           <div className="portfolio__item-image">
             <img src={IMG4} alt="" height={210} />
           </div>
@@ -218,29 +241,6 @@ const Portfolio = () => {
           </div>
         </article>
 
-        <article className="portfolio__item" data-aos="flip-left">
-          <div className="portfolio__item-image">
-            <img src={IMG9} alt="" height={210} />
-          </div>
-          <h3>Weather Forecast</h3>
-          <div className="portfolio__item-cta">
-            <a
-              href="https://github.com/khemrajshrestha471/quintakers-project-naso"
-              className="btn"
-              target="_blank"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://tcioe.edu.np/"
-              className="btn btn-primary"
-              target="_blank"
-              style={{ pointerEvents: "none", opacity: 0.6 }}
-            >
-              Live Demo
-            </a>
-          </div>
-        </article>
       </div>
     </section>
   );
