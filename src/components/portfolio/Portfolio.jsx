@@ -8,7 +8,7 @@ import IMG4 from "../../assets/thapathali.jpg";
 import IMG5 from "../../assets/note-taking.jpg";
 import IMG6 from "../../assets/proctoring.jpg";
 import IMG7 from "../../assets/audio-classification.png";
-import IMG8 from "../../assets/emis.png";
+import IMG8 from "../../assets/performance-tracker.png";
 import IMG9 from "../../assets/document-classification.jpg";
 
 import Aos from "aos";
@@ -24,6 +24,30 @@ const Portfolio = () => {
       <h5>My Recent Work</h5>
       <h2 className="blink">Creativity</h2>
       <div className="container portfolio__container">
+
+      <article className="portfolio__item" data-aos="flip-left">
+          <div className="portfolio__item-image">
+            <img src={IMG8} alt="" height={210} />
+          </div>
+          <h3>Employee Performance Tracker</h3>
+          <div className="portfolio__item-cta">
+            <a
+              href="https://github.com/khemrajshrestha471/performance-tracker"
+              className="btn"
+              target="_blank"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://perftracker.vercel.app/"
+              className="btn btn-primary"
+              target="_blank"
+            >
+              Live Demo
+            </a>
+          </div>
+        </article>
+
 
       <article className="portfolio__item" data-aos="flip-left">
           <div className="portfolio__item-image">
@@ -165,30 +189,6 @@ const Portfolio = () => {
               href="https://fifa-worldcup-analyzer.streamlit.app/"
               className="btn btn-primary"
               target="_blank"
-            >
-              Live Demo
-            </a>
-          </div>
-        </article>
-
-        <article className="portfolio__item" data-aos="flip-left">
-          <div className="portfolio__item-image">
-            <img src={IMG8} alt="" height={210} />
-          </div>
-          <h3>EMIS Software</h3>
-          <div className="portfolio__item-cta">
-            <a
-              href="https://github.com/khemrajshrestha471/tcioeEMIS"
-              className="btn"
-              target="_blank"
-            >
-              GitHub
-            </a>
-            <a
-              href=""
-              className="btn btn-primary"
-              target="_blank"
-              style={{ pointerEvents: "none", opacity: 0.6 }}
             >
               Live Demo
             </a>
