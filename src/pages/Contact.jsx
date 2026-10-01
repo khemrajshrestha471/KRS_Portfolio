@@ -1,0 +1,247 @@
+import React, { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import emailjs from "emailjs-com";
+import ReCAPTCHA from "react-google-recaptcha";
+import PageTransition from "../components/PageTransition";
+import { PageHero } from "../components/Chrome";
+import { EASE, Reveal, SpotlightCard, Stagger, itemVariants } from "../components/Motion";
+import Icon from "../components/Icon";
+import { useTheme } from "../hooks/useTheme";
+import { profile, socials } from "../data/profile";
+
+const channels = [
+  {
+    icon: "mail",
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    copy: profile.email,
+  },
+  {
+    icon: "linkedin",
+    label: "LinkedIn",
+    value: "in/khemrajshrestha471",
+    href: "https://www.linkedin.com/in/khemrajshrestha471/",
+  },
+  {
+    icon: "whatsapp",
+    label: "Phone · WhatsApp",
+    value: profile.phone,
+    href: `https://wa.me/${profile.phoneE164}`,
+    copy: profile.phone,
+  },
+];
+
+function Field({ label, name, type = "text", textarea = false, ...rest }) {
+  const Comp = textarea ? "textarea" : "input";
+  return (
+    <label className="field">
+      <Comp name={name} type={textarea ? undefined : type} placeholder=" " required {...rest} />
+      <span className="field__label">{label}</span>
+      <span className="field__line" />
+    </label>
+  );
+}
+
+function ChannelCard({ c }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async (e) => {
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(c.copy);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch (err) {
+      window.location.href = c.href;
+    }
+  };
+
+  return (
+    <SpotlightCard className="channel" variants={itemVariants}>
+      <a href={c.href} target="_blank" rel="noopener noreferrer" className="channel__main">
+        <span className="channel__icon">
+          <Icon name={c.icon} />
+        </span>
+        <span>
+          <span className="mono muted channel__label">{c.label}</span>
+          <span className="channel__value">{c.value}</span>
+        </span>
+      </a>
+      {c.copy ? (
+        <button className="channel__action" onClick={copy} aria-label={`Copy ${c.label}`}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={copied ? "ok" : "copy"}
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
+              style={{ display: "inline-flex" }}
+            >
+              <Icon name={copied ? "check" : "copy"} />
+            </motion.span>
+          </AnimatePresence>
+        </button>
+      ) : (
+        <span className="channel__action" aria-hidden="true">
+          <Icon name="arrow" />
+        </span>
+      )}
+    </SpotlightCard>
+  );
+}
+
+export default function Contact() {
+  const form = useRef(null);
+  const { theme } = useTheme();
+  const [verified, setVerified] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  const submit = (e) => {
+    e.preventDefault();
+    setStatus("sending");
+    emailjs
+      .sendForm("service_zefpl8q", "template_q7kpe0c", form.current, "qiXAomFTvl83lpCKw")
+      .then(() => {
+        form.current.reset();
+        setStatus("sent");
+      })
+      .catch((err) => {
+        console.error("Error sending email:", err);
+        setStatus("error");
+      });
+  };
+
+  return (
+    <PageTransition>
+      <PageHero
+        eyebrow="Contact"
+        title="Let's start a"
+        accent="conversation."
+        lead="Whether it's a research collaboration, an engineering opportunity, or just a hello — my inbox is always open."
+      />
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container contact">
+          <div className="contact__side">
+            <Stagger className="channels">
+              {channels.map((c) => (
+                <ChannelCard key={c.label} c={c} />
+              ))}
+            </Stagger>
+
+            <Reveal className="contact__location card">
+              <div className="contact__map" aria-hidden="true">
+                <span className="contact__ping" />
+              </div>
+              <div>
+                <span className="mono muted">Currently based in</span>
+                <p className="h3">Karlsruhe, Germany</p>
+                <p className="muted">CET / CEST · open to remote</p>
+              </div>
+            </Reveal>
+
+            <Reveal className="contact__socials">
+              {socials.map((s) => (
+                <motion.a
+                  key={s.name}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                  whileHover={{ y: -4, rotate: -6 }}
+                >
+                  <Icon name={s.icon} />
+                </motion.a>
+              ))}
+            </Reveal>
+          </div>
+
+          <Reveal className="contact__form-wrap" delay={0.1}>
+            <SpotlightCard className="contact__form-card">
+              <AnimatePresence mode="wait">
+                {status === "sent" ? (
+                  <motion.div
+                    key="sent"
+                    className="sent"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, ease: EASE }}
+                  >
+                    <svg viewBox="0 0 52 52" className="sent__check" aria-hidden="true">
+                      <motion.circle
+                        cx="26"
+                        cy="26"
+                        r="24"
+                        fill="none"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.8, ease: EASE }}
+                      />
+                      <motion.path
+                        fill="none"
+                        d="M14 27 l8 8 l16 -18"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.5, delay: 0.6, ease: EASE }}
+                      />
+                    </svg>
+                    <h3 className="h2">Message sent!</h3>
+                    <p className="muted">Thanks for reaching out — I'll get back to you soon.</p>
+                    <button className="btn" onClick={() => setStatus("idle")}>
+                      Send another
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    ref={form}
+                    onSubmit={submit}
+                    className="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                  >
+                    <h2 className="h3">Send a message</h2>
+                    <div className="form__row">
+                      <Field label="Your name" name="name" autoComplete="name" />
+                      <Field label="Email address" name="email" type="email" autoComplete="email" />
+                    </div>
+                    <Field label="Subject" name="subject" />
+                    <Field label="Your message" name="message" textarea rows={6} />
+
+                    <div className="form__captcha">
+                      <ReCAPTCHA
+                        key={theme}
+                        sitekey="6LfakowiAAAAALbS94ZaquYxhzYOBMhvJ_XlCfTI"
+                        theme={theme}
+                        onChange={(v) => setVerified(Boolean(v))}
+                        onExpired={() => setVerified(false)}
+                      />
+                    </div>
+
+                    {status === "error" && (
+                      <p className="form__error" role="alert">
+                        Something went wrong. Please try again or email me directly.
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="btn btn--primary form__submit"
+                      disabled={!verified || status === "sending"}
+                    >
+                      {status === "sending" ? "Sending…" : "Send message"}
+                      <Icon name="arrow" />
+                    </button>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </SpotlightCard>
+          </Reveal>
+        </div>
+      </section>
+    </PageTransition>
+  );
+}
