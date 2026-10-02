@@ -231,7 +231,7 @@ export const skills = [
   },
   {
     group: "Frameworks",
-    items: ["React", "Next.js", "Express", "Redux", "Django", "Tailwind", "WebSocket", "Firebase", "shadcn/ui", "MLflow"],
+    items: ["React", "Next.js", "Express", "Redux", "Django", "Tailwind", "WebSocket", "Firebase", "shadcn/ui", "MLflow", "Figma", "jQuery"],
   },
   {
     group: "Data",
@@ -239,11 +239,11 @@ export const skills = [
   },
   {
     group: "DevOps & Tools",
-    items: ["Docker", "GitHub Actions", "CI/CD", "AWS SQS", "Celery", "Prometheus", "Jest", "Postman", "Optuna", "Hadoop", "Vercel"],
+    items: ["Docker", "GitHub Actions", "CI/CD", "AWS SQS", "Celery", "Prometheus", "Jest", "Node", "Postman", "Optuna", "Hadoop", "Vercel"],
   },
   {
     group: "Platforms",
-    items: ["AWS", "Azure", "Google Cloud", "Cloudflare", "Linux", "Windows"],
+    items: ["AWS", "Azure", "Google Cloud", "Cloudflare", "Linux", "Windows", "Virtual Machine"],
   },
 ];
 
