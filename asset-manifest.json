@@ -1,26 +1,32 @@
 {
   "files": {
-    "main.css": "/static/css/main.af336b93.css",
-    "main.js": "/static/js/main.d164e473.js",
+    "main.css": "/static/css/main.b3c8130b.css",
+    "main.js": "/static/js/main.ec02ed46.js",
     "static/media/me-about.jpg": "/static/media/me-about.d2afe7ad0ab5f47b024b.jpg",
     "static/media/audio-classification.png": "/static/media/audio-classification.d5f5125104d06b4855d6.png",
     "static/media/fifa.jpg": "/static/media/fifa.8307a4b71574f5218fbf.jpg",
-    "static/media/Khem_Raj_Shrestha_Resume.pdf": "/static/media/Khem_Raj_Shrestha_Resume.76b1f5f5386f554a1094.pdf",
     "static/media/photo-de-web.jpg": "/static/media/photo-de-web.cfca604c4deaa35aa8ca.jpg",
     "static/media/meroSpace.png": "/static/media/meroSpace.25fbbe202556596bc71d.png",
+    "static/media/cert-ioe-thapathali.jpg": "/static/media/cert-ioe-thapathali.cf437c1c672647c0711f.jpg",
     "static/media/performance-tracker.png": "/static/media/performance-tracker.36641e153ee1db9b4e83.png",
+    "static/media/cert-fagoon-ai.jpg": "/static/media/cert-fagoon-ai.ff71075a5af7b88a672d.jpg",
+    "static/media/cert-fusemachines.jpg": "/static/media/cert-fusemachines.1956327e0df0324a2d0c.jpg",
     "static/media/thapathali.jpg": "/static/media/thapathali.29ec869fd61868dad8a7.jpg",
+    "static/media/Khem_Raj_Shrestha_Resume.pdf": "/static/media/Khem_Raj_Shrestha_Resume.4c6c5e2276d2e7f27877.pdf",
     "static/media/note-taking.jpg": "/static/media/note-taking.95e88a54df6e394ef19e.jpg",
     "static/media/me.jpg": "/static/media/me.cf898800d2eea0b4b055.jpg",
     "static/media/npm.jpg": "/static/media/npm.25ab0f5b56ceac6a5679.jpg",
     "static/media/document-classification.jpg": "/static/media/document-classification.c3d31ce987316f631e32.jpg",
     "static/media/proctoring.jpg": "/static/media/proctoring.e26588f1fe740ec44359.jpg",
+    "static/media/cert-ioe-thapathali-thumb.jpg": "/static/media/cert-ioe-thapathali-thumb.269617ee845ee89f593f.jpg",
+    "static/media/cert-fusemachines-thumb.jpg": "/static/media/cert-fusemachines-thumb.9a1f75ef23037270cffa.jpg",
+    "static/media/cert-fagoon-ai-thumb.jpg": "/static/media/cert-fagoon-ai-thumb.e1ff2b8463c2ed8212c3.jpg",
     "index.html": "/index.html",
-    "main.af336b93.css.map": "/static/css/main.af336b93.css.map",
-    "main.d164e473.js.map": "/static/js/main.d164e473.js.map"
+    "main.b3c8130b.css.map": "/static/css/main.b3c8130b.css.map",
+    "main.ec02ed46.js.map": "/static/js/main.ec02ed46.js.map"
   },
   "entrypoints": [
-    "static/css/main.af336b93.css",
-    "static/js/main.d164e473.js"
+    "static/css/main.b3c8130b.css",
+    "static/js/main.ec02ed46.js"
   ]
 }
