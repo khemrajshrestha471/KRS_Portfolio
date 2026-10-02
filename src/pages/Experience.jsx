@@ -4,6 +4,7 @@ import PageTransition from "../components/PageTransition";
 import { Marquee, PageHero, SectionHeading } from "../components/Chrome";
 import { EASE, Reveal, SpotlightCard } from "../components/Motion";
 import Icon from "../components/Icon";
+import { CertificateButton } from "../components/CertificateViewer";
 import { experience, marquee, skills } from "../data/profile";
 
 function TimelineItem({ job, index }) {
@@ -64,6 +65,11 @@ function TimelineItem({ job, index }) {
             </span>
           ))}
         </div>
+        {job.certificate && (
+          <div className="tl__cert">
+            <CertificateButton certificate={job.certificate} company={job.company} period={job.period} />
+          </div>
+        )}
       </SpotlightCard>
     </motion.li>
   );

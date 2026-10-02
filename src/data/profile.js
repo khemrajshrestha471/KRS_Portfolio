@@ -11,6 +11,12 @@ import IMG_FIFA from "../assets/fifa.jpg";
 import IMG_NPM from "../assets/npm.jpg";
 import IMG_TCIOE from "../assets/thapathali.jpg";
 import IMG_TRAVEL from "../assets/photo-de-web.jpg";
+import CERT_FAGOON from "../assets/cert-fagoon-ai.jpg";
+import CERT_FAGOON_THUMB from "../assets/cert-fagoon-ai-thumb.jpg";
+import CERT_FUSE from "../assets/cert-fusemachines.jpg";
+import CERT_FUSE_THUMB from "../assets/cert-fusemachines-thumb.jpg";
+import CERT_IOE from "../assets/cert-ioe-thapathali.jpg";
+import CERT_IOE_THUMB from "../assets/cert-ioe-thapathali-thumb.jpg";
 
 export const profile = {
   name: "Khem Raj Shrestha",
@@ -103,6 +109,13 @@ export const experience = [
       "Optimized MongoDB performance by implementing indexing and reducing query response time using Atlas Monitoring.",
     ],
     tags: ["APIs", "RBAC", "AI Agents", "MongoDB"],
+    certificate: {
+      title: "Experience Certificate",
+      issued: "6 Oct 2025",
+      image: CERT_FAGOON,
+      thumb: CERT_FAGOON_THUMB,
+      file: "Khem_Raj_Shrestha_Experience_Certificate_Fagoon_AI.jpg",
+    },
   },
   {
     company: "Fusemachines Nepal Pvt. Ltd.",
@@ -116,6 +129,13 @@ export const experience = [
       "Worked with GPUs, AWS SQS and Celery for parallel processing; load-tested the system to handle 500+ concurrent users.",
     ],
     tags: ["ML", "Docker", "AWS SQS", "Celery", "GPUs"],
+    certificate: {
+      title: "Internship Certificate",
+      issued: "1 Apr 2025",
+      image: CERT_FUSE,
+      thumb: CERT_FUSE_THUMB,
+      file: "Khem_Raj_Shrestha_Internship_Certificate_Fusemachines.jpg",
+    },
   },
   {
     company: "Institute of Engineering, Thapathali Campus",
@@ -129,6 +149,13 @@ export const experience = [
       "Achieved 93/100 SEO on Google Lighthouse, wrote unit tests with Jest and managed state with Redux Toolkit.",
     ],
     tags: ["Next.js", "WCAG", "Jest", "Redux"],
+    certificate: {
+      title: "Letter of Recommendation",
+      issued: "13 Feb 2025",
+      image: CERT_IOE,
+      thumb: CERT_IOE_THUMB,
+      file: "Khem_Raj_Shrestha_Recommendation_IOE_Thapathali.jpg",
+    },
   },
 ];
 

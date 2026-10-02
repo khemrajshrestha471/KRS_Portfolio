@@ -1303,3 +1303,248 @@ button.channel__action:hover { color: var(--text); border-color: var(--accent); 
 @media (max-width: 420px) {
   .stamps { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* =========================================================
+   EXPERIENCE — Certificate chip & viewer
+   ========================================================= */
+.tl__cert {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.cert-chip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+  text-align: left;
+  transition: border-color 0.3s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.cert-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -16px var(--glow);
+}
+
+.cert-chip__thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 56px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+  transform: rotate(-4deg);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.cert-chip:hover .cert-chip__thumb { transform: rotate(0deg) scale(1.08); }
+
+.cert-chip__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+.cert-chip__text { display: grid; gap: 2px; min-width: 0; }
+
+.cert-chip__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.cert-chip__cta svg { color: var(--accent); }
+
+.cert-chip__meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-chip__arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  transition: transform 0.5s var(--ease-out), background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.cert-chip:hover .cert-chip__arrow {
+  transform: rotate(45deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  background: rgba(5, 6, 12, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cert-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 920px);
+  height: min(100%, 1180px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.cert-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-modal__badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.cert-modal__titles { flex: 1; min-width: 0; }
+.cert-modal__titles h2 { font-size: 1.1rem; line-height: 1.3; }
+
+.cert-modal__titles p {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-modal__actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s, transform 0.4s var(--ease-out);
+}
+
+.icon-btn:hover { color: var(--text); border-color: var(--accent); }
+.icon-btn[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.icon-btn--close:hover { transform: rotate(90deg); }
+
+/* Desk-like backdrop the page sits on */
+.cert-modal__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 28px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle, var(--grid-line) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    color-mix(in srgb, var(--bg) 60%, var(--bg-elev));
+}
+
+.cert-modal__stage.is-zoomed {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cert-modal__img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.cert-modal__stage.is-zoomed .cert-modal__img {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin-inline: auto;
+  cursor: zoom-out;
+}
+
+.cert-modal__skeleton {
+  position: absolute;
+  top: clamp(14px, 3vw, 28px);
+  bottom: clamp(14px, 3vw, 28px);
+  left: 50%;
+  aspect-ratio: 1 / 1.414;
+  max-width: calc(100% - 28px);
+  translate: -50% 0;
+  border-radius: 6px;
+  background: linear-gradient(100deg, var(--surface-strong) 30%, var(--border-strong) 50%, var(--surface-strong) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer { to { background-position: -150% 0; } }
+
+.cert-modal__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #fff;
+  background: rgba(10, 10, 20, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .cert-modal { padding: 0; place-items: stretch; }
+  .cert-modal__panel { width: 100%; height: 100%; border-radius: 0; border: 0; }
+  .cert-modal__head { padding: 10px 10px 10px 12px; gap: 10px; }
+  .cert-modal__badge { display: none; }
+  .icon-btn { width: 36px; height: 36px; font-size: 0.95rem; }
+  .cert-modal__stage.is-zoomed .cert-modal__img { width: 180%; }
+  .cert-chip__arrow { display: none; }
+}
