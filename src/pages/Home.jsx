@@ -172,8 +172,8 @@ function Hero() {
             >
               <span className="float-chip__icon"><Icon name="badge" /></span>
               <span>
-                <strong>NEC Registered</strong>
-                <small>Computer Engineer</small>
+                <strong>Engineer</strong>
+                <small>NEC Registered</small>
               </span>
             </motion.div>
 
