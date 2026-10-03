@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.d2b4911c.css",
-    "main.js": "/static/js/main.5ee2cf48.js",
+    "main.css": "/static/css/main.a5ff598f.css",
+    "main.js": "/static/js/main.162ca5a4.js",
     "static/media/me-about.jpg": "/static/media/me-about.d2afe7ad0ab5f47b024b.jpg",
     "static/media/audio-classification.png": "/static/media/audio-classification.d5f5125104d06b4855d6.png",
     "static/media/fifa.jpg": "/static/media/fifa.8307a4b71574f5218fbf.jpg",
@@ -22,11 +22,11 @@
     "static/media/cert-fusemachines-thumb.jpg": "/static/media/cert-fusemachines-thumb.9a1f75ef23037270cffa.jpg",
     "static/media/cert-fagoon-ai-thumb.jpg": "/static/media/cert-fagoon-ai-thumb.e1ff2b8463c2ed8212c3.jpg",
     "index.html": "/index.html",
-    "main.d2b4911c.css.map": "/static/css/main.d2b4911c.css.map",
-    "main.5ee2cf48.js.map": "/static/js/main.5ee2cf48.js.map"
+    "main.a5ff598f.css.map": "/static/css/main.a5ff598f.css.map",
+    "main.162ca5a4.js.map": "/static/js/main.162ca5a4.js.map"
   },
   "entrypoints": [
-    "static/css/main.d2b4911c.css",
-    "static/js/main.5ee2cf48.js"
+    "static/css/main.a5ff598f.css",
+    "static/js/main.162ca5a4.js"
   ]
 }
