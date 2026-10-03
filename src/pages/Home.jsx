@@ -17,6 +17,7 @@ import {
 import Icon from "../components/Icon";
 import ProjectCard from "../components/ProjectCard";
 import { marquee, now, profile, projects, services, socials, stats } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
 import PORTRAIT from "../assets/me-about.jpg";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
 
@@ -25,20 +26,21 @@ function RoleRotator({ roles }) {
   useEffect(() => {
     const id = setInterval(() => setIndex((i) => (i + 1) % roles.length), 2600);
     return () => clearInterval(id);
-  }, [roles.length]);
+  }, [roles]);
+  const i = index % roles.length;
 
   return (
     <span className="rotator" aria-live="polite">
       <AnimatePresence mode="wait">
         <motion.span
-          key={roles[index]}
+          key={roles[i]}
           className="rotator__word"
           initial={{ y: "100%", opacity: 0, filter: "blur(6px)" }}
           animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
           exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
           transition={{ duration: 0.55, ease: EASE }}
         >
-          {roles[index]}
+          {roles[i]}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -46,6 +48,7 @@ function RoleRotator({ roles }) {
 }
 
 function Hero() {
+  const { t, L } = useLang();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 120]);
@@ -64,7 +67,7 @@ function Hero() {
           >
             <span className="pulse-dot" />
             <span>
-              M.Sc. CS @ <strong>KIT</strong> · HiWi @ <strong>MCSE</strong>
+              {t("home.statusStudy")} @ <strong>KIT</strong> · HiWi @ <strong>MCSE</strong>
             </span>
           </motion.div>
 
@@ -80,7 +83,7 @@ function Hero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2, duration: 0.8 }}
           >
-            <span className="muted">I'm a</span> <RoleRotator roles={profile.roles} />
+            <span className="muted">{t("home.iam")}</span> <RoleRotator roles={L(profile.roles)} />
           </motion.p>
 
           <motion.p
@@ -89,7 +92,7 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.3, duration: 0.8, ease: EASE }}
           >
-            {profile.intro}
+            {L(profile.intro)}
           </motion.p>
 
           <motion.div
@@ -100,12 +103,12 @@ function Hero() {
           >
             <Magnetic>
               <Link to="/projects" className="btn btn--primary">
-                View my work <Icon name="arrow" />
+                {t("home.viewWork")} <Icon name="arrow" />
               </Link>
             </Magnetic>
             <Magnetic>
               <a href={RESUME} download="Khem_Raj_Shrestha_CV.pdf" className="btn btn--static-icon">
-                Download CV <Icon name="download" />
+                {t("downloadCv")} <Icon name="download" />
               </a>
             </Magnetic>
           </motion.div>
@@ -144,7 +147,7 @@ function Hero() {
             <div className="portrait__frame">
               <motion.img
                 src={PORTRAIT}
-                alt="Portrait of Khem Raj Shrestha"
+                alt={t("home.portraitAlt")}
                 initial={{ scale: 1.25 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.6, ease: EASE, delay: 0.6 }}
@@ -160,7 +163,7 @@ function Hero() {
               <span className="float-chip__icon"><Icon name="school" /></span>
               <span>
                 <strong>KIT</strong>
-                <small>M.Sc. Computer Science</small>
+                <small>{t("home.chip1.small")}</small>
               </span>
             </motion.div>
 
@@ -173,7 +176,7 @@ function Hero() {
               <span className="float-chip__icon"><Icon name="badge" /></span>
               <span>
                 <strong>Engineer</strong>
-                <small>NEC Registered</small>
+                <small>{t("home.chip2.small")}</small>
               </span>
             </motion.div>
 
@@ -186,7 +189,7 @@ function Hero() {
               <span className="float-chip__icon"><Icon name="location" /></span>
               <span>
                 <strong>Karlsruhe</strong>
-                <small>Germany</small>
+                <small>{t("home.chip3.small")}</small>
               </span>
             </motion.div>
           </motion.div>
@@ -199,7 +202,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.2, duration: 0.8 }}
         >
-          <span className="mono">Scroll</span>
+          <span className="mono">{t("home.scroll")}</span>
           <span className="scroll-hint__line" />
         </motion.div>
       </motion.div>
@@ -208,24 +211,25 @@ function Hero() {
 }
 
 function NowSection() {
+  const { t, L } = useLang();
   return (
     <section className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="Right now"
-          title="Where I am"
-          accent="today."
-          lead="A snapshot of what I'm focused on — studying, researching and engineering at the intersection of software quality and intelligent systems."
+          eyebrow={t("home.now.eyebrow")}
+          title={t("home.now.title")}
+          accent={t("home.now.accent")}
+          lead={t("home.now.lead")}
         />
         <Stagger className="bento">
           {now.map((item, i) => (
-            <SpotlightCard key={item.title} className={`bento__item bento__item--${i + 1}`} variants={itemVariants}>
+            <SpotlightCard key={item.icon} className={`bento__item bento__item--${i + 1}`} variants={itemVariants}>
               <div className="bento__icon">
                 <Icon name={item.icon} />
               </div>
-              <span className="bento__label mono">{item.label}</span>
-              <h3 className="h3">{item.title}</h3>
-              <p className="muted">{item.detail}</p>
+              <span className="bento__label mono">{L(item.label)}</span>
+              <h3 className="h3">{L(item.title)}</h3>
+              <p className="muted">{L(item.detail)}</p>
               {i === 0 && <span className="bento__deco" aria-hidden="true">KIT</span>}
             </SpotlightCard>
           ))}
@@ -236,16 +240,17 @@ function NowSection() {
 }
 
 function StatsSection() {
+  const { L } = useLang();
   return (
     <section className="section--tight">
       <div className="container">
         <Stagger className="stats">
           {stats.map((s) => (
-            <StaggerItem key={s.label} className="stat">
+            <StaggerItem key={s.value} className="stat">
               <span className="stat__value">
                 <Counter value={s.value} suffix={s.suffix} />
               </span>
-              <span className="stat__label">{s.label}</span>
+              <span className="stat__label">{L(s.label)}</span>
             </StaggerItem>
           ))}
         </Stagger>
@@ -256,24 +261,25 @@ function StatsSection() {
 
 function ServicesSection() {
   const icons = ["code", "cpu", "server"];
+  const { t, L } = useLang();
   return (
     <section className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="What I do"
-          title="Engineering across"
-          accent="the stack."
-          lead="I bring ideas from prototype to production with a focus on reliability, performance and clean design."
+          eyebrow={t("home.services.eyebrow")}
+          title={t("home.services.title")}
+          accent={t("home.services.accent")}
+          lead={t("home.services.lead")}
         />
         <Stagger className="services">
           {services.map((s, i) => (
-            <SpotlightCard key={s.title} className="service" tilt variants={itemVariants}>
+            <SpotlightCard key={i} className="service" tilt variants={itemVariants}>
               <span className="service__num mono">0{i + 1}</span>
               <div className="service__icon">
                 <Icon name={icons[i]} />
               </div>
-              <h3 className="h3">{s.title}</h3>
-              <p className="muted">{s.detail}</p>
+              <h3 className="h3">{L(s.title)}</h3>
+              <p className="muted">{L(s.detail)}</p>
             </SpotlightCard>
           ))}
         </Stagger>
@@ -284,14 +290,19 @@ function ServicesSection() {
 
 function FeaturedProjects() {
   const featured = projects.filter((p) => p.featured);
+  const { t } = useLang();
   return (
     <section className="section">
       <div className="container">
         <div className="section-row">
-          <SectionHeading eyebrow="Selected work" title="Featured" accent="projects." />
+          <SectionHeading
+            eyebrow={t("home.featured.eyebrow")}
+            title={t("home.featured.title")}
+            accent={t("home.featured.accent")}
+          />
           <Reveal>
             <Link to="/projects" className="btn">
-              All projects <Icon name="arrow" />
+              {t("home.featured.all")} <Icon name="arrow" />
             </Link>
           </Reveal>
         </div>

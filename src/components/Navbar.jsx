@@ -3,12 +3,15 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { navLinks, socials, profile } from "../data/profile";
 import ThemeToggle from "./ThemeToggle";
+import LangToggle from "./LangToggle";
+import { useLang } from "../i18n/LanguageContext";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import { EASE } from "./Motion";
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const { t } = useLang();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -36,7 +39,7 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: EASE }}
       >
         <div className="nav__inner container">
-          <Link to="/" className="nav__logo" aria-label={`${profile.name} — home`}>
+          <Link to="/" className="nav__logo" aria-label={t("nav.homeAria", { name: profile.name })}>
             <Logo className="nav__logo-mark" size={42} />
             <span className="nav__logo-text">
               {profile.firstName}
@@ -44,7 +47,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="nav__links" aria-label="Primary">
+          <nav className="nav__links" aria-label={t("nav.primary")}>
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.to === "/"} className="nav__link">
                 {({ isActive }) => (
@@ -56,7 +59,7 @@ export default function Navbar() {
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    <span className="nav__label">{link.label}</span>
+                    <span className="nav__label">{t(`nav.${link.key}`)}</span>
                   </>
                 )}
               </NavLink>
@@ -64,14 +67,15 @@ export default function Navbar() {
           </nav>
 
           <div className="nav__actions">
+            <LangToggle />
             <ThemeToggle />
             <Link to="/contact" className="btn btn--primary btn--sm nav__cta">
-              Let's talk
+              {t("nav.cta")}
             </Link>
             <button
               className={`nav__burger ${open ? "is-open" : ""}`}
               onClick={() => setOpen((o) => !o)}
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
               aria-expanded={open}
             >
               <span />
@@ -106,7 +110,7 @@ export default function Navbar() {
                 >
                   <NavLink to={link.to} end={link.to === "/"} className="mobile-menu__link">
                     <span className="mono">0{i + 1}</span>
-                    {link.label}
+                    {t(`nav.${link.key}`)}
                   </NavLink>
                 </motion.li>
               ))}

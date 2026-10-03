@@ -8,8 +8,11 @@ import { EASE, Reveal } from "../components/Motion";
 import ProjectCard from "../components/ProjectCard";
 import Icon from "../components/Icon";
 import { projectFilters, projects } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
 
 function ProjectModal({ project, onClose }) {
+  const { t, L } = useLang();
+  const title = L(project.title);
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -39,11 +42,11 @@ function ProjectModal({ project, onClose }) {
         exit={{ y: 40, opacity: 0 }}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <button className="modal__close" onClick={onClose} aria-label="Close" autoFocus>
+        <button className="modal__close" onClick={onClose} aria-label={t("close")} autoFocus>
           <Icon name="close" />
         </button>
         <div className="modal__media">
-          <motion.img layoutId={`project-img-${project.slug}`} src={project.image} alt={`${project.title} preview`} />
+          <motion.img layoutId={`project-img-${project.slug}`} src={project.image} alt={t("proj.previewAlt", { title })} />
         </div>
         <motion.div
           className="modal__body"
@@ -56,35 +59,35 @@ function ProjectModal({ project, onClose }) {
               <span className="chip">{project.year}</span>
               {project.category.map((c) => (
                 <span className="chip" key={c}>
-                  {c}
+                  {t(`proj.cat.${c}`)}
                 </span>
               ))}
             </div>,
             <h2 id="modal-title" className="h2" key="title">
-              {project.title}
+              {title}
             </h2>,
             <p className="gradient-text modal__metric mono" key="metric">
-              {project.metric}
+              {L(project.metric)}
             </p>,
             <p className="lead" key="desc">
-              {project.description}
+              {L(project.description)}
             </p>,
             <div className="project-card__stack" key="stack">
-              {project.stack.map((t) => (
-                <span className="chip" key={t}>
-                  {t}
+              {project.stack.map((tech, i) => (
+                <span className="chip" key={i}>
+                  {L(tech)}
                 </span>
               ))}
             </div>,
             <div className="modal__actions" key="actions">
               {project.live && (
                 <a className="btn btn--primary" href={project.live} target="_blank" rel="noopener noreferrer">
-                  Live demo <Icon name="arrow" />
+                  {t("proj.live")} <Icon name="arrow" />
                 </a>
               )}
               {project.github && (
                 <a className="btn" href={project.github} target="_blank" rel="noopener noreferrer">
-                  <Icon name="github" /> Source code
+                  <Icon name="github" /> {t("proj.source")}
                 </a>
               )}
             </div>,
@@ -107,6 +110,7 @@ function ProjectModal({ project, onClose }) {
 }
 
 export default function Projects() {
+  const { t } = useLang();
   const [filter, setFilter] = useState("All");
   const [params, setParams] = useSearchParams();
   const active = projects.find((p) => p.slug === params.get("project"));
@@ -122,15 +126,15 @@ export default function Projects() {
   return (
     <PageTransition>
       <PageHero
-        eyebrow="Portfolio"
-        title="Things I've"
-        accent="designed & built."
-        lead="A selection of products, research prototypes and open-source work — from ML models running on the edge to full-stack platforms used by thousands."
+        eyebrow={t("proj.eyebrow")}
+        title={t("proj.title")}
+        accent={t("proj.accent")}
+        lead={t("proj.lead")}
       />
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <Reveal className="filters" role="tablist" aria-label="Filter projects">
+          <Reveal className="filters" role="tablist" aria-label={t("proj.filtersAria")}>
             {projectFilters.map((f) => (
               <button
                 key={f}
@@ -146,7 +150,7 @@ export default function Projects() {
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
-                <span>{f}</span>
+                <span>{t(`proj.cat.${f}`)}</span>
                 <span className="filters__count mono">
                   {f === "All" ? projects.length : projects.filter((p) => p.category.includes(f)).length}
                 </span>
@@ -167,7 +171,7 @@ export default function Projects() {
           </LayoutGroup>
 
           <Reveal className="more-work">
-            <p className="muted">More experiments and contributions live on GitHub.</p>
+            <p className="muted">{t("proj.more")}</p>
             <a
               className="btn"
               href="https://github.com/khemrajshrestha471"

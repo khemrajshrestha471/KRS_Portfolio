@@ -1,70 +1,84 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { navLinks, socials, externalLinks, profile } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import { Magnetic, SplitText } from "./Motion";
 
-function useKarlsruheTime() {
-  const fmt = () =>
-    new Intl.DateTimeFormat("en-GB", {
+/* Live Karlsruhe time; the zone label tracks daylight saving (CET/CEST · MEZ/MESZ). */
+function useKarlsruheTime(locale) {
+  const fmt = () => {
+    const parts = new Intl.DateTimeFormat(locale === "de-DE" ? "de-DE" : "en-GB", {
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "Europe/Berlin",
-    }).format(new Date());
+      timeZoneName: "short",
+    }).formatToParts(new Date());
+    const get = (type) => parts.find((p) => p.type === type)?.value;
+    return `${get("hour")}:${get("minute")} ${get("timeZoneName")}`;
+  };
   const [time, setTime] = useState(fmt);
   useEffect(() => {
+    setTime(fmt());
     const id = setInterval(() => setTime(fmt()), 15000);
     return () => clearInterval(id);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale]);
   return time;
 }
 
 export default function Footer() {
-  const time = useKarlsruheTime();
+  const { t, L, locale } = useLang();
+  const { pathname } = useLocation();
+  const time = useKarlsruheTime(locale);
   const year = new Date().getFullYear();
+  // The "get in touch" CTA would just point back to the page you're on.
+  const showCta = pathname !== "/contact";
 
   return (
-    <footer className="footer">
+    <footer className={`footer ${showCta ? "" : "footer--compact"}`}>
       <div className="container">
-        <div className="footer__cta">
-          <p className="eyebrow">Have an idea or opportunity?</p>
-          <h2 className="footer__title">
-            <SplitText text="Let's build something" />
-            <br />
-            <SplitText text="remarkable together." className="gradient-text" delay={0.15} />
-          </h2>
-          <Magnetic>
-            <Link to="/contact" className="footer__orb" aria-label="Get in touch">
-              <span>Get in touch</span>
-              <Icon name="arrow" />
-            </Link>
-          </Magnetic>
-        </div>
+        {showCta && (
+          <>
+            <div className="footer__cta">
+              <p className="eyebrow">{t("footer.eyebrow")}</p>
+              <h2 className="footer__title">
+                <SplitText text={t("footer.title1")} />
+                <br />
+                <SplitText text={t("footer.title2")} className="gradient-text" delay={0.15} />
+              </h2>
+              <Magnetic>
+                <Link to="/contact" className="footer__orb" aria-label={t("footer.orb")}>
+                  <span>{t("footer.orb")}</span>
+                  <Icon name="arrow" />
+                </Link>
+              </Magnetic>
+            </div>
 
-        <div className="divider" />
+            <div className="divider" />
+          </>
+        )}
 
         <div className="footer__grid">
           <div className="footer__col">
             <p className="footer__brand">
               <Logo size={36} animated={false} /> {profile.name}
             </p>
-            <p className="muted">
-              Software Engineer · M.Sc. Computer Science student at KIT · Registered Computer Engineer (NEC).
-            </p>
+            <p className="muted">{t("footer.tagline")}</p>
             <p className="footer__time mono">
-              <Icon name="clock" /> Karlsruhe · {time} CET
+              <Icon name="clock" /> Karlsruhe · {time}
             </p>
           </div>
 
           <div className="footer__col">
-            <p className="footer__heading mono">Navigate</p>
+            <p className="footer__heading mono">{t("footer.navigate")}</p>
             <ul>
               {navLinks.map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className="footer__link">
-                    {l.label}
+                    {t(`nav.${l.key}`)}
                   </Link>
                 </li>
               ))}
@@ -72,12 +86,12 @@ export default function Footer() {
           </div>
 
           <div className="footer__col">
-            <p className="footer__heading mono">More</p>
+            <p className="footer__heading mono">{t("footer.more")}</p>
             <ul>
               {externalLinks.map((l) => (
-                <li key={l.name}>
+                <li key={l.url}>
                   <a href={l.url} target="_blank" rel="noopener noreferrer" className="footer__link">
-                    {l.name} <Icon name="arrow" />
+                    {L(l.name)} <Icon name="arrow" />
                   </a>
                 </li>
               ))}
@@ -85,7 +99,7 @@ export default function Footer() {
           </div>
 
           <div className="footer__col">
-            <p className="footer__heading mono">Elsewhere</p>
+            <p className="footer__heading mono">{t("footer.elsewhere")}</p>
             <div className="footer__socials">
               {socials.map((s, i) => (
                 <motion.a
@@ -110,13 +124,10 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <small>
-            © {year} {profile.name}. All rights reserved.
+            © {year} {profile.name}. {t("footer.rights")}
           </small>
-          <button
-            className="footer__top mono"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            Back to top ↑
+          <button className="footer__top mono" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            {t("footer.top")}
           </button>
         </div>
       </div>

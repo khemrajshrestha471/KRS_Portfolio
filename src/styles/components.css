@@ -695,3 +695,70 @@
   height: auto;
   filter: drop-shadow(0 10px 30px var(--glow));
 }
+
+/* Footer without the CTA block (Contact page) */
+.footer--compact { padding-top: clamp(24px, 4vw, 48px); }
+
+/* =========================================================
+   Language switch
+   ========================================================= */
+.lang-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.lang-toggle__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  transition: color 0.3s var(--ease-out);
+}
+
+.lang-toggle__btn:hover { color: var(--text); }
+.lang-toggle__btn.is-active { color: #fff; }
+
+.lang-toggle__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px -8px var(--glow);
+}
+
+.lang-toggle__label { position: relative; z-index: 1; }
+
+/* Page-wide crossfade while switching language (View Transitions API) */
+html.lang-switching::view-transition-old(root) {
+  animation: lang-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html.lang-switching::view-transition-new(root) {
+  animation: lang-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes lang-out { to { opacity: 0; filter: blur(6px); transform: translateY(-6px); } }
+@keyframes lang-in { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+
+.nav__link, .nav__logo-text { white-space: nowrap; }
+
+/* Mid widths: the CTA duplicates the "Contact" link — drop it to give the links room */
+@media (max-width: 1180px) {
+  .nav__cta { display: none; }
+  .nav__link { padding-inline: 14px; }
+}
+
+@media (max-width: 350px) {
+  .nav__logo-text { display: none; }
+}

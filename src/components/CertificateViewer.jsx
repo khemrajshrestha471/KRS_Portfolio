@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon from "./Icon";
 import { EASE } from "./Motion";
+import { useLang } from "../i18n/LanguageContext";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -17,6 +18,7 @@ const preload = (src) => {
  * page + label. Opens the centered viewer.
  */
 export function CertificateButton({ certificate, company, period }) {
+  const { t, L } = useLang();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
 
@@ -34,7 +36,7 @@ export function CertificateButton({ certificate, company, period }) {
         onClick={() => setOpen(true)}
         onMouseEnter={() => preload(certificate.image)}
         onFocus={() => preload(certificate.image)}
-        data-cursor="View"
+        data-cursor={t("cursor.view")}
         aria-haspopup="dialog"
       >
         <span className="cert-chip__thumb">
@@ -42,10 +44,10 @@ export function CertificateButton({ certificate, company, period }) {
         </span>
         <span className="cert-chip__text">
           <span className="cert-chip__cta">
-            <Icon name="award" /> View Certificate
+            <Icon name="award" /> {t("cert.view")}
           </span>
           <span className="cert-chip__meta mono">
-            {certificate.title} · {certificate.issued}
+            {L(certificate.title)} · {L(certificate.issued)}
           </span>
         </span>
         <span className="cert-chip__arrow" aria-hidden="true">
@@ -63,6 +65,8 @@ export function CertificateButton({ certificate, company, period }) {
 }
 
 function CertificateViewer({ certificate, company, period, onClose }) {
+  const { t, L } = useLang();
+  const title = L(certificate.title);
   const [loaded, setLoaded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const panelRef = useRef(null);
@@ -161,7 +165,7 @@ function CertificateViewer({ certificate, company, period, onClose }) {
             <Icon name="award" />
           </span>
           <div className="cert-modal__titles">
-            <h2 id="cert-title">{certificate.title}</h2>
+            <h2 id="cert-title">{title}</h2>
             <p className="muted">
               {company} · <span className="mono">{period}</span>
             </p>
@@ -171,8 +175,8 @@ function CertificateViewer({ certificate, company, period, onClose }) {
               className="icon-btn"
               onClick={() => setZoomed((z) => !z)}
               aria-pressed={zoomed}
-              title={zoomed ? "Fit to screen (−)" : "Zoom in (+)"}
-              aria-label={zoomed ? "Fit to screen" : "Zoom in"}
+              title={zoomed ? `${t("cert.fit")} (−)` : `${t("cert.zoomIn")} (+)`}
+              aria-label={zoomed ? t("cert.fit") : t("cert.zoomIn")}
             >
               <Icon name={zoomed ? "zoomOut" : "zoomIn"} />
             </button>
@@ -181,8 +185,8 @@ function CertificateViewer({ certificate, company, period, onClose }) {
               href={certificate.image}
               target="_blank"
               rel="noopener noreferrer"
-              title="Open in new tab"
-              aria-label="Open in new tab"
+              title={t("cert.openTab")}
+              aria-label={t("cert.openTab")}
             >
               <Icon name="external" />
             </a>
@@ -190,12 +194,12 @@ function CertificateViewer({ certificate, company, period, onClose }) {
               className="icon-btn"
               href={certificate.image}
               download={certificate.file}
-              title="Download"
-              aria-label="Download"
+              title={t("cert.download")}
+              aria-label={t("cert.download")}
             >
               <Icon name="download" />
             </a>
-            <button className="icon-btn icon-btn--close" onClick={onClose} title="Close (Esc)" aria-label="Close" autoFocus>
+            <button className="icon-btn icon-btn--close" onClick={onClose} title={t("cert.close")} aria-label={t("close")} autoFocus>
               <Icon name="close" />
             </button>
           </div>
@@ -206,7 +210,7 @@ function CertificateViewer({ certificate, company, period, onClose }) {
           <motion.img
             ref={imgRef}
             src={certificate.image}
-            alt={`${certificate.title} from ${company}`}
+            alt={t("cert.alt", { title, company })}
             className="cert-modal__img"
             onLoad={() => setLoaded(true)}
             onClick={toggleZoomAt}
@@ -225,7 +229,7 @@ function CertificateViewer({ certificate, company, period, onClose }) {
               animate={{ opacity: 1, y: 0, transition: { delay: 0.4 } }}
               exit={{ opacity: 0, y: 8 }}
             >
-              Click the document to zoom · Esc to close
+              {t("cert.hint")}
             </motion.p>
           )}
         </AnimatePresence>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { useLang } from "../i18n/LanguageContext";
 
 export const EASE = [0.22, 1, 0.36, 1];
 
@@ -55,12 +56,27 @@ export function StaggerItem({ children, className, as = "div", ...rest }) {
 export function SplitText({ text, className, as = "span", delay = 0, stagger = 0.06, animateOnMount = false }) {
   const Comp = motion[as];
   const words = text.split(" ");
-  const trigger = animateOnMount
+
+  // Once the text has changed (e.g. language switch), render words in their
+  // final state. Word spans that mount after the one-shot reveal has fired
+  // would otherwise stay hidden behind their mask.
+  const lastText = useRef(text);
+  const settled = useRef(false);
+  if (lastText.current !== text) {
+    lastText.current = text;
+    settled.current = true;
+  }
+
+  const trigger = settled.current
+    ? { initial: "show", animate: "show" }
+    : animateOnMount
     ? { initial: "hidden", animate: "show" }
     : { initial: "hidden", whileInView: "show", viewport: { once: true, margin: "-40px" } };
 
   return (
     <Comp
+      // New text => fresh word spans, never a mix of old (shown) and new (hidden) ones.
+      key={text}
       className={className}
       aria-label={text}
       {...trigger}
@@ -89,6 +105,7 @@ export function Counter({ value, suffix = "", duration = 2 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const [display, setDisplay] = useState(0);
+  const { locale } = useLang();
 
   useEffect(() => {
     if (!inView) return;
@@ -102,7 +119,7 @@ export function Counter({ value, suffix = "", duration = 2 }) {
 
   return (
     <span ref={ref}>
-      {display.toLocaleString("en-US")}
+      {display.toLocaleString(locale)}
       {suffix}
     </span>
   );

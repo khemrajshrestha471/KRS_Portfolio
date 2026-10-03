@@ -3,22 +3,25 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { SpotlightCard, itemVariants } from "./Motion";
 import Icon from "./Icon";
+import { useLang } from "../i18n/LanguageContext";
 
 /*
  * Clickable project tile. Either navigates (linkTo) or calls onOpen,
  * which the Projects page uses to open the detail modal.
  */
 export default function ProjectCard({ project, onOpen, linkTo, layout = false }) {
+  const { t, L } = useLang();
+  const title = L(project.title);
   const body = (
     <>
       <div className="project-card__media">
         <motion.img
           layoutId={onOpen ? `project-img-${project.slug}` : undefined}
           src={project.image}
-          alt={`${project.title} preview`}
+          alt={t("proj.previewAlt", { title })}
           loading="lazy"
         />
-        <span className="project-card__metric mono">{project.metric}</span>
+        <span className="project-card__metric mono">{L(project.metric)}</span>
       </div>
       <div className="project-card__body">
         <div className="project-card__top">
@@ -27,12 +30,12 @@ export default function ProjectCard({ project, onOpen, linkTo, layout = false })
             <Icon name="arrow" />
           </span>
         </div>
-        <h3 className="h3">{project.title}</h3>
-        <p className="muted">{project.subtitle}</p>
+        <h3 className="h3">{title}</h3>
+        <p className="muted">{L(project.subtitle)}</p>
         <div className="project-card__stack">
-          {project.stack.slice(0, 3).map((t) => (
-            <span className="chip" key={t}>
-              {t}
+          {project.stack.slice(0, 3).map((tech, i) => (
+            <span className="chip" key={i}>
+              {L(tech)}
             </span>
           ))}
         </div>
@@ -55,8 +58,8 @@ export default function ProjectCard({ project, onOpen, linkTo, layout = false })
         <Link
           to={`${linkTo}?project=${project.slug}`}
           className="project-card__hit"
-          data-cursor="View"
-          aria-label={`View ${project.title}`}
+          data-cursor={t("cursor.view")}
+          aria-label={t("proj.viewAria", { title })}
         >
           {body}
         </Link>
@@ -64,8 +67,8 @@ export default function ProjectCard({ project, onOpen, linkTo, layout = false })
         <button
           className="project-card__hit"
           onClick={() => onOpen(project)}
-          data-cursor="Open"
-          aria-label={`Open details for ${project.title}`}
+          data-cursor={t("cursor.open")}
+          aria-label={t("proj.openAria", { title })}
         >
           {body}
         </button>

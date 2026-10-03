@@ -4,8 +4,10 @@ import { motion } from "framer-motion";
 import PageTransition from "../components/PageTransition";
 import { Magnetic, SplitText } from "../components/Motion";
 import Icon from "../components/Icon";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function NotFound() {
+  const { t } = useLang();
   return (
     <PageTransition>
       <section className="notfound container">
@@ -19,12 +21,12 @@ export default function NotFound() {
           404
         </motion.span>
         <h1 className="h2">
-          <SplitText text="This page wandered off." animateOnMount delay={0.5} />
+          <SplitText text={t("nf.title")} animateOnMount delay={0.5} />
         </h1>
-        <p className="lead">The page you're looking for doesn't exist or has moved.</p>
+        <p className="lead">{t("nf.lead")}</p>
         <Magnetic>
           <Link to="/" className="btn btn--primary">
-            Back home <Icon name="arrow" />
+            {t("nf.back")} <Icon name="arrow" />
           </Link>
         </Magnetic>
       </section>

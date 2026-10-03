@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import emailjs from "emailjs-com";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -8,11 +8,12 @@ import { EASE, Reveal, SpotlightCard, Stagger, itemVariants } from "../component
 import Icon from "../components/Icon";
 import { useTheme } from "../hooks/useTheme";
 import { profile, socials } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
 
 const channels = [
   {
     icon: "mail",
-    label: "Email",
+    label: "contact.email",
     value: profile.email,
     href: `mailto:${profile.email}`,
     copy: profile.email,
@@ -25,7 +26,7 @@ const channels = [
   },
   {
     icon: "whatsapp",
-    label: "Phone · WhatsApp",
+    label: "contact.phone",
     value: profile.phone,
     href: `https://wa.me/${profile.phoneE164}`,
     copy: profile.phone,
@@ -44,6 +45,8 @@ function Field({ label, name, type = "text", textarea = false, ...rest }) {
 }
 
 function ChannelCard({ c }) {
+  const { t } = useLang();
+  const label = t(c.label);
   const [copied, setCopied] = useState(false);
   const copy = async (e) => {
     e.preventDefault();
@@ -63,12 +66,12 @@ function ChannelCard({ c }) {
           <Icon name={c.icon} />
         </span>
         <span>
-          <span className="mono muted channel__label">{c.label}</span>
+          <span className="mono muted channel__label">{label}</span>
           <span className="channel__value">{c.value}</span>
         </span>
       </a>
       {c.copy ? (
-        <button className="channel__action" onClick={copy} aria-label={`Copy ${c.label}`}>
+        <button className="channel__action" onClick={copy} aria-label={t("contact.copy", { label })}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={copied ? "ok" : "copy"}
@@ -93,7 +96,11 @@ function ChannelCard({ c }) {
 export default function Contact() {
   const form = useRef(null);
   const { theme } = useTheme();
+  const { t, lang } = useLang();
   const [verified, setVerified] = useState(false);
+
+  // The reCAPTCHA widget re-mounts on theme/language change, discarding its token.
+  useEffect(() => setVerified(false), [theme, lang]);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const submit = (e) => {
@@ -114,10 +121,10 @@ export default function Contact() {
   return (
     <PageTransition>
       <PageHero
-        eyebrow="Contact"
-        title="Let's start a"
-        accent="conversation."
-        lead="Whether it's a research collaboration, an engineering opportunity, or just a hello — my inbox is always open."
+        eyebrow={t("contact.eyebrow")}
+        title={t("contact.title")}
+        accent={t("contact.accent")}
+        lead={t("contact.lead")}
       />
 
       <section className="section" style={{ paddingTop: 0 }}>
@@ -134,9 +141,9 @@ export default function Contact() {
                 <span className="contact__ping" />
               </div>
               <div>
-                <span className="mono muted">Currently based in</span>
-                <p className="h3">Karlsruhe, Germany</p>
-                <p className="muted">CET / CEST · open to remote</p>
+                <span className="mono muted">{t("contact.basedIn")}</span>
+                <p className="h3">{t("contact.city")}</p>
+                <p className="muted">{t("contact.tz")}</p>
               </div>
             </Reveal>
 
@@ -187,10 +194,10 @@ export default function Contact() {
                         transition={{ duration: 0.5, delay: 0.6, ease: EASE }}
                       />
                     </svg>
-                    <h3 className="h2">Message sent!</h3>
-                    <p className="muted">Thanks for reaching out — I'll get back to you soon.</p>
+                    <h3 className="h2">{t("contact.sent.title")}</h3>
+                    <p className="muted">{t("contact.sent.text")}</p>
                     <button className="btn" onClick={() => setStatus("idle")}>
-                      Send another
+                      {t("contact.sent.again")}
                     </button>
                   </motion.div>
                 ) : (
@@ -203,19 +210,20 @@ export default function Contact() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0, scale: 0.97 }}
                   >
-                    <h2 className="h3">Send a message</h2>
+                    <h2 className="h3">{t("contact.form.title")}</h2>
                     <div className="form__row">
-                      <Field label="Your name" name="name" autoComplete="name" />
-                      <Field label="Email address" name="email" type="email" autoComplete="email" />
+                      <Field label={t("contact.form.name")} name="name" autoComplete="name" />
+                      <Field label={t("contact.form.email")} name="email" type="email" autoComplete="email" />
                     </div>
-                    <Field label="Subject" name="subject" />
-                    <Field label="Your message" name="message" textarea rows={6} />
+                    <Field label={t("contact.form.subject")} name="subject" />
+                    <Field label={t("contact.form.message")} name="message" textarea rows={6} />
 
                     <div className="form__captcha">
                       <ReCAPTCHA
-                        key={theme}
+                        key={`${theme}-${lang}`}
                         sitekey="6LfakowiAAAAALbS94ZaquYxhzYOBMhvJ_XlCfTI"
                         theme={theme}
+                        hl={lang}
                         onChange={(v) => setVerified(Boolean(v))}
                         onExpired={() => setVerified(false)}
                       />
@@ -223,7 +231,7 @@ export default function Contact() {
 
                     {status === "error" && (
                       <p className="form__error" role="alert">
-                        Something went wrong. Please try again or email me directly.
+                        {t("contact.form.error")}
                       </p>
                     )}
 
@@ -232,7 +240,7 @@ export default function Contact() {
                       className="btn btn--primary form__submit"
                       disabled={!verified || status === "sending"}
                     >
-                      {status === "sending" ? "Sending…" : "Send message"}
+                      {status === "sending" ? t("contact.form.sending") : t("contact.form.send")}
                       <Icon name="arrow" />
                     </button>
                   </motion.form>

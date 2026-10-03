@@ -7,19 +7,21 @@ import { EASE, Reveal, SpotlightCard, Stagger, StaggerItem, itemVariants } from 
 import Icon from "../components/Icon";
 import Flag from "../components/Flag";
 import { credentials, education, externalLinks, leadership, profile, travel } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
 import PORTRAIT from "../assets/me.jpg";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
 
 const facts = [
-  ["Based in", profile.location],
-  ["From", profile.origin],
-  ["Studying", "M.Sc. Computer Science, KIT"],
-  ["Working", "HiWi · MCSE, KIT"],
-  ["Licensed", "Registered Computer Engineer (NEC)"],
-  ["Travelled", `${travel.countries.length} countries`],
+  ["basedIn", profile.location],
+  ["from", profile.origin],
+  ["studying", { en: "M.Sc. Computer Science, KIT", de: "M.Sc. Informatik, KIT" }],
+  ["working", "HiWi · MCSE, KIT"],
+  ["licensed", "Registered Computer Engineer (NEC)"],
+  ["travelled", null], // filled in with the country count
 ];
 
 function Story() {
+  const { t, L } = useLang();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
@@ -32,12 +34,12 @@ function Story() {
           <motion.img src={PORTRAIT} alt="Khem Raj Shrestha" style={{ y: imgY, scale: 1.18 }} />
           <div className="about-story__badge">
             <span className="pulse-dot" />
-            Open to research & engineering collaborations
+            {t("about.badge")}
           </div>
         </motion.div>
 
         <div className="about-story__copy">
-          {profile.bio.map((para, i) => (
+          {L(profile.bio).map((para, i) => (
             <Reveal key={i} delay={i * 0.05}>
               <p className={i === 0 ? "about-story__first" : "muted"}>{para}</p>
             </Reveal>
@@ -46,16 +48,16 @@ function Story() {
           <Reveal>
             <blockquote className="quote">
               <span aria-hidden="true">“</span>
-              {profile.quote}
+              {L(profile.quote)}
             </blockquote>
           </Reveal>
 
           <Reveal className="about-story__ctas">
             <a href={RESUME} download="Khem_Raj_Shrestha_CV.pdf" className="btn btn--primary btn--static-icon">
-              Download CV <Icon name="download" />
+              {t("downloadCv")} <Icon name="download" />
             </a>
             <Link to="/experience" className="btn">
-              See my experience <Icon name="arrow" />
+              {t("about.seeExperience")} <Icon name="arrow" />
             </Link>
           </Reveal>
         </div>
@@ -65,14 +67,15 @@ function Story() {
 }
 
 function Facts() {
+  const { t, L } = useLang();
   return (
     <section className="section--tight">
       <div className="container">
         <Stagger className="facts card">
           {facts.map(([k, v]) => (
             <StaggerItem key={k} className="facts__row">
-              <span className="mono muted">{k}</span>
-              <span>{v}</span>
+              <span className="mono muted">{t(`about.fact.${k}`)}</span>
+              <span>{v === null ? t("about.countries", { n: travel.countries.length }) : L(v)}</span>
             </StaggerItem>
           ))}
         </Stagger>
@@ -82,34 +85,35 @@ function Facts() {
 }
 
 function Education() {
+  const { t, L } = useLang();
   return (
     <section className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="Education"
-          title="Academic"
-          accent="journey."
-          lead="From a Bachelor's in Computer Engineering in Kathmandu to a Master's in Computer Science in Karlsruhe."
+          eyebrow={t("about.edu.eyebrow")}
+          title={t("about.edu.title")}
+          accent={t("about.edu.accent")}
+          lead={t("about.edu.lead")}
         />
         <div className="edu">
           {education.map((e, i) => (
-            <Reveal key={e.school} delay={i * 0.1}>
+            <Reveal key={i} delay={i * 0.1}>
               <SpotlightCard className="edu__card">
-                <div className="edu__year mono">{e.period}</div>
+                <div className="edu__year mono">{L(e.period)}</div>
                 <div>
                   <div className="edu__head">
-                    <h3 className="h3">{e.degree}</h3>
+                    <h3 className="h3">{L(e.degree)}</h3>
                     {e.current && (
                       <span className="chip chip--live">
-                        <span className="pulse-dot" /> Current
+                        <span className="pulse-dot" /> {t("current")}
                       </span>
                     )}
                   </div>
-                  <p className="edu__school">{e.school}</p>
+                  <p className="edu__school">{L(e.school)}</p>
                   <p className="muted">
-                    <Icon name="location" /> {e.location}
+                    <Icon name="location" /> {L(e.location)}
                   </p>
-                  <p className="muted edu__note">{e.note}</p>
+                  <p className="muted edu__note">{L(e.note)}</p>
                 </div>
                 <span className="edu__index mono" aria-hidden="true">
                   0{education.length - i}
@@ -125,6 +129,7 @@ function Education() {
 
 function Credentials() {
   const c = credentials[0];
+  const { t, L } = useLang();
   return (
     <section className="section--tight">
       <div className="container">
@@ -148,10 +153,10 @@ function Credentials() {
               <Icon name="badge" className="credential__icon" />
             </motion.div>
             <div>
-              <span className="eyebrow">Professional credential</span>
+              <span className="eyebrow">{t("about.credential.eyebrow")}</span>
               <h3 className="h2 credential__title">{c.title}</h3>
               <p className="lead">
-                {c.issuer} — {c.detail}
+                {c.issuer} — {L(c.detail)}
               </p>
             </div>
           </div>
@@ -165,6 +170,7 @@ const STAMP_TILT = [-6, 4, -3, 7, -5, 3, -8];
 const STAMP_TONE = ["accent", "accent-2", "accent-3"];
 
 function Travel() {
+  const { t, L } = useLang();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
@@ -173,18 +179,18 @@ function Travel() {
     <section className="section" ref={ref}>
       <div className="container travel">
         <Reveal className="travel__media">
-          <motion.img src={travel.photo} alt={`Khem Raj Shrestha — ${travel.caption.toLowerCase()}`} style={{ y: imgY, scale: 1.2 }} loading="lazy" />
+          <motion.img src={travel.photo} alt={`Khem Raj Shrestha — ${L(travel.caption)}`} style={{ y: imgY, scale: 1.2 }} loading="lazy" />
           <span className="travel__caption">
-            <Icon name="location" /> {travel.caption}
+            <Icon name="location" /> {L(travel.caption)}
           </span>
         </Reveal>
 
         <div className="travel__copy">
           <SectionHeading
-            eyebrow="Beyond borders"
-            title={`${travel.countries.length} countries`}
-            accent="& counting."
-            lead={travel.lead}
+            eyebrow={t("about.travel.eyebrow")}
+            title={t("about.countries", { n: travel.countries.length })}
+            accent={t("about.travel.accent")}
+            lead={L(travel.lead)}
           />
 
           <motion.ul
@@ -205,9 +211,9 @@ function Travel() {
                 }}
                 whileHover={{ rotate: 0, scale: 1.08, transition: { type: "spring", stiffness: 300, damping: 15 } }}
               >
-                <Flag code={c.code} name={c.name} className="stamp__flag" />
-                <span className="stamp__name">{c.name}</span>
-                <span className="stamp__note mono">{c.note || "Visited"}</span>
+                <Flag code={c.code} name={L(c.name)} className="stamp__flag" />
+                <span className="stamp__name">{L(c.name)}</span>
+                <span className="stamp__note mono">{c.note ? L(c.note) : t("about.travel.visited")}</span>
               </motion.li>
             ))}
           </motion.ul>
@@ -218,22 +224,23 @@ function Travel() {
 }
 
 function Leadership() {
+  const { t, L } = useLang();
   return (
     <section className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="Leadership & community"
-          title="Building"
-          accent="communities."
-          lead="I believe great engineers grow by teaching. These roles let me organise, mentor and learn alongside a thousand-plus students."
+          eyebrow={t("about.lead.eyebrow")}
+          title={t("about.lead.title")}
+          accent={t("about.lead.accent")}
+          lead={t("about.lead.lead")}
         />
         <Stagger className="leaders">
           {leadership.map((l, i) => (
-            <SpotlightCard key={l.title} className="leader" variants={itemVariants}>
+            <SpotlightCard key={l.org} className="leader" variants={itemVariants}>
               <span className="leader__num mono">0{i + 1}</span>
               <span className="leader__org mono">{l.org}</span>
-              <h3 className="h3">{l.title}</h3>
-              <p className="muted">{l.detail}</p>
+              <h3 className="h3">{L(l.title)}</h3>
+              <p className="muted">{L(l.detail)}</p>
             </SpotlightCard>
           ))}
         </Stagger>
@@ -243,22 +250,27 @@ function Leadership() {
 }
 
 function Beyond() {
+  const { t, L } = useLang();
   return (
     <section className="section--tight">
       <div className="container">
-        <SectionHeading eyebrow="Beyond the code" title="Writing, activities &" accent="certificates." />
+        <SectionHeading
+          eyebrow={t("about.beyond.eyebrow")}
+          title={t("about.beyond.title")}
+          accent={t("about.beyond.accent")}
+        />
         <Stagger className="beyond">
           {externalLinks.map((l) => (
             <motion.a
-              key={l.name}
+              key={l.url}
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"
               className="beyond__link"
               variants={itemVariants}
-              data-cursor="Visit"
+              data-cursor={t("cursor.visit")}
             >
-              <span className="beyond__name">{l.name}</span>
+              <span className="beyond__name">{L(l.name)}</span>
               <span className="beyond__url mono muted">{l.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
               <span className="beyond__arrow">
                 <Icon name="arrow" />
@@ -272,13 +284,14 @@ function Beyond() {
 }
 
 export default function About() {
+  const { t } = useLang();
   return (
     <PageTransition>
       <PageHero
-        eyebrow="About me"
-        title="Engineer from Nepal,"
-        accent="studying in Germany."
-        lead="Curious by nature, rigorous by training — I enjoy turning complex problems into simple, reliable software."
+        eyebrow={t("about.eyebrow")}
+        title={t("about.title")}
+        accent={t("about.accent")}
+        lead={t("about.lead")}
       />
       <Story />
       <Facts />

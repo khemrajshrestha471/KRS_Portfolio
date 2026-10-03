@@ -6,8 +6,10 @@ import { EASE, Reveal, SpotlightCard } from "../components/Motion";
 import Icon from "../components/Icon";
 import { CertificateButton } from "../components/CertificateViewer";
 import { experience, marquee, skills } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
 
 function TimelineItem({ job, index }) {
+  const { t, L } = useLang();
   return (
     <motion.li
       className="tl__item"
@@ -24,11 +26,11 @@ function TimelineItem({ job, index }) {
         transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.2 }}
       />
       <div className="tl__meta">
-        <span className="tl__period mono">{job.period}</span>
-        <span className="chip">{job.type}</span>
+        <span className="tl__period mono">{L(job.period)}</span>
+        <span className="chip">{L(job.type)}</span>
         {job.current && (
           <span className="chip chip--live">
-            <span className="pulse-dot" /> Current
+            <span className="pulse-dot" /> {t("current")}
           </span>
         )}
       </div>
@@ -36,16 +38,16 @@ function TimelineItem({ job, index }) {
         <span className="tl__index mono" aria-hidden="true">
           {String(experience.length - index).padStart(2, "0")}
         </span>
-        <h3 className="h3">{job.role}</h3>
+        <h3 className="h3">{L(job.role)}</h3>
         <p className="tl__company">
-          {job.company}
+          {L(job.company)}
           {job.team && <span className="tl__team"> · {job.team}</span>}
         </p>
         <p className="muted tl__location">
-          <Icon name="location" /> {job.location}
+          <Icon name="location" /> {L(job.location)}
         </p>
         <ul className="tl__points">
-          {job.points.map((p, i) => (
+          {L(job.points).map((p, i) => (
             <motion.li
               key={i}
               initial={{ opacity: 0, x: -16 }}
@@ -59,15 +61,15 @@ function TimelineItem({ job, index }) {
           ))}
         </ul>
         <div className="project-card__stack">
-          {job.tags.map((t) => (
-            <span className="chip" key={t}>
-              {t}
+          {job.tags.map((tag, i) => (
+            <span className="chip" key={i}>
+              {L(tag)}
             </span>
           ))}
         </div>
         {job.certificate && (
           <div className="tl__cert">
-            <CertificateButton certificate={job.certificate} company={job.company} period={job.period} />
+            <CertificateButton certificate={job.certificate} company={L(job.company)} period={L(job.period)} />
           </div>
         )}
       </SpotlightCard>
@@ -89,7 +91,7 @@ function Timeline() {
           </div>
           <ol className="tl__list">
             {experience.map((job, i) => (
-              <TimelineItem key={job.company + job.role} job={job} index={i} />
+              <TimelineItem key={i} job={job} index={i} />
             ))}
           </ol>
         </div>
@@ -99,6 +101,7 @@ function Timeline() {
 }
 
 function Skills() {
+  const { t, L } = useLang();
   const [active, setActive] = useState(0);
   const group = skills[active];
 
@@ -106,16 +109,16 @@ function Skills() {
     <section className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="Toolbox"
-          title="Technologies I"
-          accent="work with."
-          lead="A pragmatic toolkit refined across research, startups and production SaaS."
+          eyebrow={t("exp.skills.eyebrow")}
+          title={t("exp.skills.title")}
+          accent={t("exp.skills.accent")}
+          lead={t("exp.skills.lead")}
         />
         <div className="skills">
-          <Reveal className="skills__tabs" role="tablist" aria-label="Skill categories">
+          <Reveal className="skills__tabs" role="tablist" aria-label={t("exp.skills.aria")}>
             {skills.map((s, i) => (
               <button
-                key={s.group}
+                key={i}
                 role="tab"
                 aria-selected={active === i}
                 className={`skills__tab ${active === i ? "is-active" : ""}`}
@@ -129,7 +132,7 @@ function Skills() {
                   />
                 )}
                 <span className="mono">0{i + 1}</span>
-                <span>{s.group}</span>
+                <span>{L(s.group)}</span>
               </button>
             ))}
           </Reveal>
@@ -137,7 +140,7 @@ function Skills() {
           <Reveal className="skills__panel card" delay={0.1}>
             <AnimatePresence mode="wait">
               <motion.div
-                key={group.group}
+                key={active}
                 className="skills__cloud"
                 initial="hidden"
                 animate="show"
@@ -147,9 +150,9 @@ function Skills() {
                   exit: { transition: { staggerChildren: 0.015, staggerDirection: -1 } },
                 }}
               >
-                {group.items.map((item) => (
+                {group.items.map((item, i) => (
                   <motion.span
-                    key={item}
+                    key={i}
                     className="skill-pill"
                     variants={{
                       hidden: { opacity: 0, y: 20, scale: 0.9 },
@@ -158,7 +161,7 @@ function Skills() {
                     }}
                     whileHover={{ y: -4, scale: 1.04 }}
                   >
-                    {item}
+                    {L(item)}
                   </motion.span>
                 ))}
               </motion.div>
@@ -174,13 +177,14 @@ function Skills() {
 }
 
 export default function Experience() {
+  const { t } = useLang();
   return (
     <PageTransition>
       <PageHero
-        eyebrow="Career"
-        title="Where I've"
-        accent="made an impact."
-        lead="From campus web development in Kathmandu to AI-powered SaaS and academic research at KIT — here is the path so far."
+        eyebrow={t("exp.eyebrow")}
+        title={t("exp.title")}
+        accent={t("exp.accent")}
+        lead={t("exp.lead")}
       />
       <Timeline />
       <Skills />

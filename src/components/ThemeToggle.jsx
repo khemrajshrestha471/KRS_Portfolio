@@ -2,9 +2,11 @@ import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "../hooks/useTheme";
 import Icon from "./Icon";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function ThemeToggle() {
   const { theme, toggle } = useTheme();
+  const { t } = useLang();
   const isDark = theme === "dark";
 
   const handleClick = (e) => {
@@ -33,8 +35,8 @@ export default function ThemeToggle() {
     <button
       className="theme-toggle"
       onClick={handleClick}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-      title={`Switch to ${isDark ? "light" : "dark"} theme`}
+      aria-label={isDark ? t("theme.toLight") : t("theme.toDark")}
+      title={isDark ? t("theme.toLight") : t("theme.toDark")}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
