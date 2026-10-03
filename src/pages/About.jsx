@@ -1,6 +1,6 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import PageTransition from "../components/PageTransition";
 import { PageHero, SectionHeading } from "../components/Chrome";
 import { EASE, Reveal, SpotlightCard, Stagger, StaggerItem, itemVariants } from "../components/Motion";
@@ -169,6 +169,62 @@ function Credentials() {
 const STAMP_TILT = [-6, 4, -3, 7, -5, 3, -8];
 const STAMP_TONE = ["accent", "accent-2", "accent-3"];
 
+/*
+ * Black & white photo; the colour version spreads out in a circle from where
+ * the pointer enters and shrinks back toward where it leaves. Touch: tap toggles.
+ */
+function ColorReveal({ src, alt, y, children }) {
+  const [on, setOn] = useState(false);
+  const [origin, setOrigin] = useState({ x: 50, y: 50 });
+  const lastPointer = useRef("mouse");
+  const reduce = useReducedMotion();
+
+  const at = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setOrigin({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
+  };
+  const circle = (radius) => `circle(${radius}% at ${origin.x}% ${origin.y}%)`;
+
+  return (
+    <Reveal
+      className={`travel__media ${on ? "is-colour" : ""}`}
+      onPointerEnter={(e) => {
+        lastPointer.current = e.pointerType;
+        if (e.pointerType === "mouse") {
+          at(e);
+          setOn(true);
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") {
+          at(e);
+          setOn(false);
+        }
+      }}
+      onClick={(e) => {
+        if (lastPointer.current === "mouse") return;
+        at(e);
+        setOn((v) => !v);
+      }}
+    >
+      <motion.div className="travel__frame" style={{ y, scale: 1.2 }}>
+        <img src={src} alt={alt} loading="lazy" className="travel__img travel__img--bw" />
+        <motion.img
+          src={src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="travel__img travel__img--colour"
+          initial={false}
+          animate={{ clipPath: circle(on ? 150 : 0) }}
+          transition={{ duration: reduce ? 0 : on ? 0.9 : 0.6, ease: EASE }}
+        />
+      </motion.div>
+      {children}
+    </Reveal>
+  );
+}
+
 function Travel() {
   const { t, L } = useLang();
   const ref = useRef(null);
@@ -178,12 +234,15 @@ function Travel() {
   return (
     <section className="section" ref={ref}>
       <div className="container travel">
-        <Reveal className="travel__media">
-          <motion.img src={travel.photo} alt={`Khem Raj Shrestha — ${L(travel.caption)}`} style={{ y: imgY, scale: 1.2 }} loading="lazy" />
+        <ColorReveal src={travel.photo} alt={`Khem Raj Shrestha — ${L(travel.caption)}`} y={imgY}>
           <span className="travel__caption">
             <Icon name="location" /> {L(travel.caption)}
+            <span className="travel__hint" aria-hidden="true">
+              <span className="travel__hint--hover">· {t("about.travel.hintHover")}</span>
+              <span className="travel__hint--tap">· {t("about.travel.hintTap")}</span>
+            </span>
           </span>
-        </Reveal>
+        </ColorReveal>
 
         <div className="travel__copy">
           <SectionHeading

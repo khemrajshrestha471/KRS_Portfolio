@@ -7,6 +7,7 @@ import {
   FaDiscord,
   FaXTwitter,
   FaWhatsapp,
+  FaMedium,
 } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 import {
@@ -42,6 +43,7 @@ const map = {
   discord: FaDiscord,
   x: FaXTwitter,
   whatsapp: FaWhatsapp,
+  medium: FaMedium,
   leetcode: SiLeetcode,
   arrow: FiArrowUpRight,
   right: FiArrowRight,

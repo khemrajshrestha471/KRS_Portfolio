@@ -501,6 +501,7 @@ export const socials = [
   { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/khemrajshrestha471/" },
   { name: "LeetCode", icon: "leetcode", url: "https://leetcode.com/khemrajshrestha471/" },
   { name: "X", icon: "x", url: "https://twitter.com/khemrajstha471" },
+  { name: "Medium", icon: "medium", url: "https://medium.com/@khemrajshrestha471" },
   { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/khem404x.dev___/" },
   { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/khemrajshrestha471" },
   { name: "Discord", icon: "discord", url: "https://discord.com/invite/FGnHhh9ycC" },

@@ -33,6 +33,38 @@ const channels = [
   },
 ];
 
+/*
+ * reCAPTCHA renders a fixed 304px-wide iframe. Rather than letting it overflow
+ * (or wrapping it in a scroll box), scale it down to the available width.
+ */
+function FitCaptcha({ children }) {
+  const outer = useRef(null);
+  const inner = useRef(null);
+  const [fit, setFit] = useState({ scale: 1, height: 78 });
+
+  useEffect(() => {
+    const measure = () => {
+      if (!outer.current || !inner.current) return;
+      const natural = inner.current.offsetWidth || 304;
+      const scale = Math.min(1, outer.current.clientWidth / natural);
+      setFit({ scale, height: inner.current.offsetHeight * scale });
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(outer.current);
+    ro.observe(inner.current);
+    measure();
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={outer} className="form__captcha" style={{ height: fit.height || undefined }}>
+      <div ref={inner} className="form__captcha-inner" style={{ transform: fit.scale < 1 ? `scale(${fit.scale})` : undefined }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function Field({ label, name, type = "text", textarea = false, ...rest }) {
   const Comp = textarea ? "textarea" : "input";
   return (
@@ -218,7 +250,7 @@ export default function Contact() {
                     <Field label={t("contact.form.subject")} name="subject" />
                     <Field label={t("contact.form.message")} name="message" textarea rows={6} />
 
-                    <div className="form__captcha">
+                    <FitCaptcha>
                       <ReCAPTCHA
                         key={`${theme}-${lang}`}
                         sitekey="6LfakowiAAAAALbS94ZaquYxhzYOBMhvJ_XlCfTI"
@@ -227,7 +259,7 @@ export default function Contact() {
                         onChange={(v) => setVerified(Boolean(v))}
                         onExpired={() => setVerified(false)}
                       />
-                    </div>
+                    </FitCaptcha>
 
                     {status === "error" && (
                       <p className="form__error" role="alert">
