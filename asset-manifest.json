@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.8837d8f7.css",
-    "main.js": "/static/js/main.3f1f2275.js",
+    "main.js": "/static/js/main.16817342.js",
     "static/media/me-about.jpg": "/static/media/me-about.d2afe7ad0ab5f47b024b.jpg",
     "static/media/audio-classification.png": "/static/media/audio-classification.d5f5125104d06b4855d6.png",
     "static/media/fifa.jpg": "/static/media/fifa.8307a4b71574f5218fbf.jpg",
@@ -12,7 +12,7 @@
     "static/media/cert-fagoon-ai.jpg": "/static/media/cert-fagoon-ai.ff71075a5af7b88a672d.jpg",
     "static/media/cert-fusemachines.jpg": "/static/media/cert-fusemachines.1956327e0df0324a2d0c.jpg",
     "static/media/thapathali.jpg": "/static/media/thapathali.29ec869fd61868dad8a7.jpg",
-    "static/media/Khem_Raj_Shrestha_Resume.pdf": "/static/media/Khem_Raj_Shrestha_Resume.32a478aa702e9fbdbf02.pdf",
+    "static/media/Khem_Raj_Shrestha_Resume.pdf": "/static/media/Khem_Raj_Shrestha_Resume.f9c1b5939b88d590c4a8.pdf",
     "static/media/note-taking.jpg": "/static/media/note-taking.95e88a54df6e394ef19e.jpg",
     "static/media/me.jpg": "/static/media/me.cf898800d2eea0b4b055.jpg",
     "static/media/npm.jpg": "/static/media/npm.25ab0f5b56ceac6a5679.jpg",
@@ -23,10 +23,10 @@
     "static/media/cert-fagoon-ai-thumb.jpg": "/static/media/cert-fagoon-ai-thumb.e1ff2b8463c2ed8212c3.jpg",
     "index.html": "/index.html",
     "main.8837d8f7.css.map": "/static/css/main.8837d8f7.css.map",
-    "main.3f1f2275.js.map": "/static/js/main.3f1f2275.js.map"
+    "main.16817342.js.map": "/static/js/main.16817342.js.map"
   },
   "entrypoints": [
     "static/css/main.8837d8f7.css",
-    "static/js/main.3f1f2275.js"
+    "static/js/main.16817342.js"
   ]
 }
