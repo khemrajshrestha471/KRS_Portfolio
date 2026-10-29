@@ -73,6 +73,17 @@ export const ui = {
     "home.featured.title": "Featured",
     "home.featured.accent": "projects.",
     "home.featured.all": "All projects",
+    "home.journey.eyebrow": "02 — Journey",
+    "home.journey.title": "From Kathmandu",
+    "home.journey.accent": "to Karlsruhe.",
+    "home.journey.lead":
+      "Raised and trained as an engineer in Nepal, now studying and researching in Germany — with a few borders crossed along the way.",
+    "home.journey.metric": "from home to KIT",
+    "home.craft.eyebrow": "03 — Craft",
+    "home.craft.title": "Built with care,",
+    "home.craft.accent": "shipped to production.",
+    "home.craft.open": "View project",
+    "home.outro.hint": "Give it a spin ↻",
 
     // About
     "about.eyebrow": "About me",
@@ -245,6 +256,17 @@ export const ui = {
     "home.featured.title": "Ausgewählte",
     "home.featured.accent": "Projekte.",
     "home.featured.all": "Alle Projekte",
+    "home.journey.eyebrow": "02 — Weg",
+    "home.journey.title": "Von Kathmandu",
+    "home.journey.accent": "nach Karlsruhe.",
+    "home.journey.lead":
+      "In Nepal aufgewachsen und zum Engineer ausgebildet, heute Studium und Forschung in Deutschland — mit einigen Grenzübertritten unterwegs.",
+    "home.journey.metric": "von zu Hause bis zum KIT",
+    "home.craft.eyebrow": "03 — Handwerk",
+    "home.craft.title": "Mit Sorgfalt gebaut,",
+    "home.craft.accent": "produktiv im Einsatz.",
+    "home.craft.open": "Projekt ansehen",
+    "home.outro.hint": "Zum Drehen anklicken ↻",
 
     // About
     "about.eyebrow": "Über mich",

@@ -6,6 +6,7 @@ import { useLang } from "../i18n/LanguageContext";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import { Magnetic, SplitText } from "./Motion";
+import { scrollToTop } from "../hooks/smoothScroll";
 
 /* Live Karlsruhe time; the zone label tracks daylight saving (CET/CEST · MEZ/MESZ). */
 function useKarlsruheTime(locale) {
@@ -126,7 +127,7 @@ export default function Footer() {
           <small>
             © {year} {profile.name}. {t("footer.rights")}
           </small>
-          <button className="footer__top mono" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <button className="footer__top mono" onClick={() => scrollToTop()}>
             {t("footer.top")}
           </button>
         </div>

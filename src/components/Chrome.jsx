@@ -1,6 +1,8 @@
 import React from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Reveal, SplitText } from "./Motion";
+import { Slot } from "./Chapter";
+import { useStage } from "../three/StageContext";
 
 /* Thin gradient bar showing page scroll progress. */
 export function ScrollProgress() {
@@ -67,29 +69,34 @@ export function Marquee({ items, reverse = false }) {
   );
 }
 
-/* Shared hero block at the top of inner pages. */
-export function PageHero({ eyebrow, title, accent, lead, children }) {
+/* Shared hero block at the top of inner pages; `slot` adds a 3D object beside it. */
+export function PageHero({ eyebrow, title, accent, lead, slot, children }) {
+  const { enabled } = useStage();
+  const withSlot = enabled && slot;
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${withSlot ? "page-hero--3d" : ""}`}>
       <div className="container">
-        <Reveal>
-          <span className="eyebrow">{eyebrow}</span>
-        </Reveal>
-        <h1 className="display page-hero__title">
-          <SplitText text={title} animateOnMount delay={0.35} />
-          {accent && (
-            <>
-              <br />
-              <SplitText text={accent} className="gradient-text" animateOnMount delay={0.5} />
-            </>
-          )}
-        </h1>
-        {lead && (
-          <Reveal delay={0.6}>
-            <p className="lead">{lead}</p>
+        <div className="page-hero__copy">
+          <Reveal>
+            <span className="eyebrow">{eyebrow}</span>
           </Reveal>
-        )}
-        {children}
+          <h1 className="display page-hero__title">
+            <SplitText text={title} animateOnMount delay={0.35} />
+            {accent && (
+              <>
+                <br />
+                <SplitText text={accent} className="gradient-text" animateOnMount delay={0.5} />
+              </>
+            )}
+          </h1>
+          {lead && (
+            <Reveal delay={0.6}>
+              <p className="lead">{lead}</p>
+            </Reveal>
+          )}
+          {children}
+        </div>
+        {withSlot && <Slot name={slot} className="page-hero__slot" />}
       </div>
     </section>
   );

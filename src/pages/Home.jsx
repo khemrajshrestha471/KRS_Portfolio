@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import PageTransition from "../components/PageTransition";
 import { Marquee, SectionHeading } from "../components/Chrome";
+import { Chapter, Slot, useChapterPin } from "../components/Chapter";
 import {
   Counter,
   EASE,
@@ -15,11 +16,17 @@ import {
   itemVariants,
 } from "../components/Motion";
 import Icon from "../components/Icon";
+import Flag from "../components/Flag";
 import ProjectCard from "../components/ProjectCard";
-import { marquee, now, profile, projects, services, socials, stats } from "../data/profile";
+import { marquee, now, profile, projects, services, socials, stats, travel } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
+import { useStage } from "../three/StageContext";
+import { craft, journey } from "../three/story";
 import PORTRAIT from "../assets/me-about.jpg";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
+
+const FEATURED = projects.filter((p) => p.featured);
+const DISTANCE_KM = 6800; // great-circle Kathmandu → Karlsruhe
 
 function RoleRotator({ roles }) {
   const [index, setIndex] = useState(0);
@@ -47,18 +54,40 @@ function RoleRotator({ roles }) {
   );
 }
 
-function Hero() {
-  const { t, L } = useLang();
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+/* Floating callouts around the hero visual (portrait in 2D, 3D logo otherwise). */
+function HeroChips() {
+  const { t } = useLang();
+  const chips = [
+    { cls: "float-chip--1", icon: "school", title: "KIT", small: t("home.chip1.small"), from: { x: -30 }, delay: 1.5 },
+    { cls: "float-chip--2", icon: "badge", title: "Engineer", small: t("home.chip2.small"), from: { x: 30 }, delay: 1.7 },
+    { cls: "float-chip--3", icon: "location", title: "Karlsruhe", small: t("home.chip3.small"), from: { y: 30 }, delay: 1.9 },
+  ];
+  return chips.map((c) => (
+    <motion.div
+      key={c.cls}
+      className={`float-chip ${c.cls}`}
+      initial={{ opacity: 0, ...c.from }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ delay: c.delay, duration: 0.8, ease: EASE }}
+    >
+      <span className="float-chip__icon">
+        <Icon name={c.icon} />
+      </span>
+      <span>
+        <strong>{c.title}</strong>
+        <small>{c.small}</small>
+      </span>
+    </motion.div>
+  ));
+}
 
+function HeroContent({ fade, lift }) {
+  const { t, L } = useLang();
+  const { enabled } = useStage();
   return (
-    <section className="hero" ref={ref}>
+    <section className="hero">
       <div className="container hero__grid">
-        <motion.div className="hero__copy" style={{ y: textY, opacity: fade }}>
+        <motion.div className="hero__copy" style={{ y: lift, opacity: fade }}>
           <motion.div
             className="status-pill"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -77,12 +106,7 @@ function Hero() {
             <SplitText text="Shrestha." className="gradient-text" animateOnMount delay={0.85} />
           </h1>
 
-          <motion.p
-            className="hero__role"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-          >
+          <motion.p className="hero__role" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.8 }}>
             <span className="muted">{t("home.iam")}</span> <RoleRotator roles={L(profile.roles)} />
           </motion.p>
 
@@ -136,72 +160,37 @@ function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div className="hero__visual" style={{ y: portraitY }}>
-          <motion.div
-            className="portrait"
-            initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.6 }}
-          >
-            <div className="portrait__ring" />
-            <div className="portrait__frame">
-              <motion.img
-                src={PORTRAIT}
-                alt={t("home.portraitAlt")}
-                initial={{ scale: 1.25 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 1.6, ease: EASE, delay: 0.6 }}
-              />
+        <div className="hero__visual">
+          {enabled ? (
+            <div className="hero__stage">
+              <Slot name="home-logo" className="hero__slot" />
+              <HeroChips />
             </div>
-
+          ) : (
             <motion.div
-              className="float-chip float-chip--1"
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.5, duration: 0.8, ease: EASE }}
+              className="portrait"
+              initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 1.2, ease: EASE, delay: 0.6 }}
             >
-              <span className="float-chip__icon"><Icon name="school" /></span>
-              <span>
-                <strong>KIT</strong>
-                <small>{t("home.chip1.small")}</small>
-              </span>
+              <div className="portrait__ring" />
+              <div className="portrait__frame">
+                <motion.img
+                  src={PORTRAIT}
+                  alt={t("home.portraitAlt")}
+                  initial={{ scale: 1.25 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.6, ease: EASE, delay: 0.6 }}
+                />
+              </div>
+              <HeroChips />
             </motion.div>
-
-            <motion.div
-              className="float-chip float-chip--2"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.7, duration: 0.8, ease: EASE }}
-            >
-              <span className="float-chip__icon"><Icon name="badge" /></span>
-              <span>
-                <strong>Engineer</strong>
-                <small>{t("home.chip2.small")}</small>
-              </span>
-            </motion.div>
-
-            <motion.div
-              className="float-chip float-chip--3"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.9, duration: 0.8, ease: EASE }}
-            >
-              <span className="float-chip__icon"><Icon name="location" /></span>
-              <span>
-                <strong>Karlsruhe</strong>
-                <small>{t("home.chip3.small")}</small>
-              </span>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+          )}
+        </div>
       </div>
 
       <motion.div className="scroll-hint" style={{ opacity: fade }}>
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.2, duration: 0.8 }}
-        >
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, duration: 0.8 }}>
           <span className="mono">{t("home.scroll")}</span>
           <span className="scroll-hint__line" />
         </motion.div>
@@ -209,6 +198,195 @@ function Hero() {
     </section>
   );
 }
+
+/* 3D: hero copy fades out as the pinned intro plays. */
+function PinnedHero() {
+  const pin = useChapterPin();
+  const fade = useTransform(pin, [0.5, 0.95], [1, 0]);
+  const lift = useTransform(pin, [0.5, 1], [0, -80]);
+  return <HeroContent fade={fade} lift={lift} />;
+}
+
+/* 2D: the original scroll-away hero. */
+function FlatHero() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const lift = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  return (
+    <div ref={ref}>
+      <HeroContent fade={fade} lift={lift} />
+    </div>
+  );
+}
+
+function useMedia(query) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setMatch(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [query]);
+  return match;
+}
+
+function Intro() {
+  const { enabled } = useStage();
+  const narrow = useMedia("(max-width: 900px)");
+  if (!enabled || narrow) return <FlatHero />;
+  return (
+    <Chapter name="home-intro" length={1.8}>
+      <PinnedHero />
+    </Chapter>
+  );
+}
+
+/* ---------------- Chapter 02 · Journey ---------------- */
+
+function JourneyCopy() {
+  const { t, L, locale } = useLang();
+  const { enabled } = useStage();
+  const pin = useChapterPin();
+  const km = useRef(null);
+  const [shown, setShown] = useState(enabled ? 0 : travel.countries.length);
+
+  useMotionValueEvent(pin, "change", (v) => {
+    if (!enabled) return;
+    const j = journey(v);
+    if (km.current) km.current.textContent = Math.round(DISTANCE_KM * j.arc).toLocaleString(locale);
+    const n = Math.round(j.pins * travel.countries.length);
+    setShown((s) => (s === n ? s : n));
+  });
+
+  return (
+    <div className="story__copy">
+      <span className="eyebrow">{t("home.journey.eyebrow")}</span>
+      <h2 className="h2">
+        <SplitText text={t("home.journey.title")} />{" "}
+        <SplitText text={t("home.journey.accent")} className="gradient-text" delay={0.1} />
+      </h2>
+      <p className="lead">{t("home.journey.lead")}</p>
+
+      <div className="story__metric">
+        <span className="story__metric-value mono">
+          <span ref={km}>{enabled ? 0 : DISTANCE_KM.toLocaleString(locale)}</span> km
+        </span>
+        <span className="muted">{t("home.journey.metric")}</span>
+      </div>
+
+      <ul className="story__chips">
+        {travel.countries.map((c, i) => (
+          <li key={c.code} className={`story__chip ${i < shown ? "is-on" : ""}`}>
+            <Flag code={c.code} name={L(c.name)} />
+            {L(c.name)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Journey() {
+  const { enabled } = useStage();
+  return (
+    <Chapter name="home-journey" length={2.6} className="story story--journey">
+      <div className="container story__grid">
+        <JourneyCopy />
+        <Slot name="home-globe" className="story__slot">
+          <img className="story__fallback" src={travel.photo} alt="" loading="lazy" />
+        </Slot>
+      </div>
+      {enabled && <ChapterProgress />}
+    </Chapter>
+  );
+}
+
+/* ---------------- Chapter 03 · Craft ---------------- */
+
+function CraftCopy() {
+  const { t, L } = useLang();
+  const pin = useChapterPin();
+  const [index, setIndex] = useState(0);
+  useMotionValueEvent(pin, "change", (v) => {
+    const i = craft(v, FEATURED.length).index;
+    setIndex((s) => (s === i ? s : i));
+  });
+  const p = FEATURED[index];
+
+  return (
+    <div className="story__copy">
+      <span className="eyebrow">{t("home.craft.eyebrow")}</span>
+      <h2 className="h2">
+        <SplitText text={t("home.craft.title")} />{" "}
+        <SplitText text={t("home.craft.accent")} className="gradient-text" delay={0.1} />
+      </h2>
+
+      <div className="craft__steps" role="tablist" aria-label={t("home.craft.eyebrow")}>
+        {FEATURED.map((f, i) => (
+          <span key={f.slug} className={`craft__step ${i === index ? "is-active" : ""} ${i < index ? "is-done" : ""}`}>
+            <span className="mono">0{i + 1}</span>
+          </span>
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={p.slug}
+          className="craft__card"
+          initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
+          transition={{ duration: 0.45, ease: EASE }}
+        >
+          <span className="craft__metric mono gradient-text">{L(p.metric)}</span>
+          <h3 className="h3">{L(p.title)}</h3>
+          <p className="muted">{L(p.description)}</p>
+          <div className="project-card__stack">
+            {p.stack.map((s, i) => (
+              <span className="chip" key={i}>
+                {L(s)}
+              </span>
+            ))}
+          </div>
+          <Link to={`/projects?project=${p.slug}`} className="btn btn--sm">
+            {t("home.craft.open")} <Icon name="arrow" />
+          </Link>
+        </motion.div>
+      </AnimatePresence>
+
+      <Link to="/projects" className="craft__all">
+        {t("home.featured.all")} <Icon name="right" />
+      </Link>
+    </div>
+  );
+}
+
+function Craft() {
+  const { enabled } = useStage();
+  if (!enabled) return <FeaturedProjects />;
+  return (
+    <Chapter name="home-craft" length={3.2} className="story story--craft">
+      <div className="container story__grid story__grid--flip">
+        <Slot name="home-laptop" className="story__slot story__slot--wide" />
+        <CraftCopy />
+      </div>
+      <ChapterProgress />
+    </Chapter>
+  );
+}
+
+/* Thin progress rail on the right edge while a chapter is pinned. */
+function ChapterProgress() {
+  const pin = useChapterPin();
+  return (
+    <div className="chapter__rail" aria-hidden="true">
+      <motion.span style={{ scaleY: pin }} />
+    </div>
+  );
+}
+
+/* ---------------- Ongoing sections ---------------- */
 
 function NowSection() {
   const { t, L } = useLang();
@@ -289,17 +467,12 @@ function ServicesSection() {
 }
 
 function FeaturedProjects() {
-  const featured = projects.filter((p) => p.featured);
   const { t } = useLang();
   return (
     <section className="section">
       <div className="container">
         <div className="section-row">
-          <SectionHeading
-            eyebrow={t("home.featured.eyebrow")}
-            title={t("home.featured.title")}
-            accent={t("home.featured.accent")}
-          />
+          <SectionHeading eyebrow={t("home.featured.eyebrow")} title={t("home.featured.title")} accent={t("home.featured.accent")} />
           <Reveal>
             <Link to="/projects" className="btn">
               {t("home.featured.all")} <Icon name="arrow" />
@@ -307,7 +480,7 @@ function FeaturedProjects() {
           </Reveal>
         </div>
         <Stagger className="projects-grid">
-          {featured.map((p) => (
+          {FEATURED.map((p) => (
             <ProjectCard key={p.slug} project={p} linkTo="/projects" />
           ))}
         </Stagger>
@@ -316,17 +489,34 @@ function FeaturedProjects() {
   );
 }
 
+/* The logo returns for a closing beat — click it to spin. */
+function Outro() {
+  const { t } = useLang();
+  const { enabled } = useStage();
+  if (!enabled) return null;
+  return (
+    <section className="section outro">
+      <div className="container outro__inner">
+        <Slot name="home-outro-logo" className="outro__slot" />
+        <p className="outro__hint mono">{t("home.outro.hint")}</p>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <PageTransition>
-      <Hero />
+      <Intro />
+      <Journey />
+      <Craft />
       <div className="marquee-band">
         <Marquee items={marquee} />
       </div>
       <NowSection />
       <StatsSection />
       <ServicesSection />
-      <FeaturedProjects />
+      <Outro />
     </PageTransition>
   );
 }

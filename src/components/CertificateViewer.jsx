@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Icon from "./Icon";
 import { EASE } from "./Motion";
 import { useLang } from "../i18n/LanguageContext";
+import { lockScroll, unlockScroll } from "../hooks/smoothScroll";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -100,12 +101,11 @@ function CertificateViewer({ certificate, company, period, onClose }) {
         setZoomed(e.key !== "-");
       }
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll();
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
     };
   }, [onClose]);
 
@@ -143,6 +143,7 @@ function CertificateViewer({ certificate, company, period, onClose }) {
   return createPortal(
     <motion.div
       className="cert-modal"
+      data-lenis-prevent
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.25, delay: 0.05 } }}

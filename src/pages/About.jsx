@@ -6,6 +6,7 @@ import { PageHero, SectionHeading } from "../components/Chrome";
 import { EASE, Reveal, SpotlightCard, Stagger, StaggerItem, itemVariants } from "../components/Motion";
 import Icon from "../components/Icon";
 import Flag from "../components/Flag";
+import { Slot } from "../components/Chapter";
 import { credentials, education, externalLinks, leadership, profile, travel } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
 import PORTRAIT from "../assets/me.jpg";
@@ -89,12 +90,15 @@ function Education() {
   return (
     <section className="section">
       <div className="container">
-        <SectionHeading
-          eyebrow={t("about.edu.eyebrow")}
-          title={t("about.edu.title")}
-          accent={t("about.edu.accent")}
-          lead={t("about.edu.lead")}
-        />
+        <div className="section-split">
+          <SectionHeading
+            eyebrow={t("about.edu.eyebrow")}
+            title={t("about.edu.title")}
+            accent={t("about.edu.accent")}
+            lead={t("about.edu.lead")}
+          />
+          <Slot name="about-edu" className="section-split__slot" />
+        </div>
         <div className="edu">
           {education.map((e, i) => (
             <Reveal key={i} delay={i * 0.1}>
@@ -135,23 +139,25 @@ function Credentials() {
       <div className="container">
         <Reveal>
           <div className="credential">
-            <motion.div
-              className="credential__seal"
-              initial={{ rotate: -120, scale: 0.6, opacity: 0 }}
-              whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: EASE }}
-            >
-              <svg viewBox="0 0 120 120" className="credential__ring" aria-hidden="true">
-                <defs>
-                  <path id="seal-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-                </defs>
-                <text>
-                  <textPath href="#seal-circle">NEPAL ENGINEERING COUNCIL · REGISTERED ·</textPath>
-                </text>
-              </svg>
-              <Icon name="badge" className="credential__icon" />
-            </motion.div>
+            <Slot name="about-medal" className="credential__slot">
+              <motion.div
+                className="credential__seal"
+                initial={{ rotate: -120, scale: 0.6, opacity: 0 }}
+                whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, ease: EASE }}
+              >
+                <svg viewBox="0 0 120 120" className="credential__ring" aria-hidden="true">
+                  <defs>
+                    <path id="seal-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+                  </defs>
+                  <text>
+                    <textPath href="#seal-circle">NEPAL ENGINEERING COUNCIL · REGISTERED ·</textPath>
+                  </text>
+                </svg>
+                <Icon name="badge" className="credential__icon" />
+              </motion.div>
+            </Slot>
             <div>
               <span className="eyebrow">{t("about.credential.eyebrow")}</span>
               <h3 className="h2 credential__title">{c.title}</h3>
@@ -287,12 +293,15 @@ function Leadership() {
   return (
     <section className="section">
       <div className="container">
-        <SectionHeading
-          eyebrow={t("about.lead.eyebrow")}
-          title={t("about.lead.title")}
-          accent={t("about.lead.accent")}
-          lead={t("about.lead.lead")}
-        />
+        <div className="section-split">
+          <SectionHeading
+            eyebrow={t("about.lead.eyebrow")}
+            title={t("about.lead.title")}
+            accent={t("about.lead.accent")}
+            lead={t("about.lead.lead")}
+          />
+          <Slot name="about-leaders" className="section-split__slot" />
+        </div>
         <Stagger className="leaders">
           {leadership.map((l, i) => (
             <SpotlightCard key={l.org} className="leader" variants={itemVariants}>
@@ -351,6 +360,7 @@ export default function About() {
         title={t("about.title")}
         accent={t("about.accent")}
         lead={t("about.lead")}
+        slot="about-hero"
       />
       <Story />
       <Facts />

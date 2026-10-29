@@ -9,6 +9,7 @@ import ProjectCard from "../components/ProjectCard";
 import Icon from "../components/Icon";
 import { projectFilters, projects } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
+import { lockScroll, unlockScroll } from "../hooks/smoothScroll";
 
 function ProjectModal({ project, onClose }) {
   const { t, L } = useLang();
@@ -16,16 +17,17 @@ function ProjectModal({ project, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    lockScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      unlockScroll();
     };
   }, [onClose]);
 
   return createPortal(
     <motion.div
       className="modal"
+      data-lenis-prevent
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { delay: 0.1 } }}
@@ -130,6 +132,7 @@ export default function Projects() {
         title={t("proj.title")}
         accent={t("proj.accent")}
         lead={t("proj.lead")}
+        slot="proj-hero"
       />
 
       <section className="section" style={{ paddingTop: 0 }}>

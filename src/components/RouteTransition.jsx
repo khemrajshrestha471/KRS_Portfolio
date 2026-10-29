@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { stagger, useAnimate, useReducedMotion } from "framer-motion";
 import Logo from "./Logo";
+import { scrollToTop } from "../hooks/smoothScroll";
 
 const COLUMNS = 5;
 const EASE = [0.76, 0, 0.24, 1];
@@ -79,7 +80,7 @@ export default function RouteTransition({ labels, children }) {
       const target = latest.current;
       shown.current = target;
       setDisplay(target);
-      window.scrollTo(0, 0);
+      scrollToTop({ immediate: true });
       await nextFrame();
       if (id !== run.current) return;
 

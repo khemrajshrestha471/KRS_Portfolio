@@ -8,6 +8,7 @@ import { useLang } from "../i18n/LanguageContext";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import { EASE } from "./Motion";
+import { lockScroll, unlockScroll } from "../hooks/smoothScroll";
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -27,7 +28,9 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return undefined;
+    lockScroll();
+    return unlockScroll;
   }, [open]);
 
   return (

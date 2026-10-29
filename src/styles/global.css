@@ -129,7 +129,9 @@ h1, h2, h3, h4 {
 
 /* Fine-pointer devices get the custom cursor */
 @media (hover: hover) and (pointer: fine) {
-  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+  body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor [role="tab"], body.has-cursor label { cursor: none; }
+  /* Typing needs the real caret */
+  body.has-cursor input, body.has-cursor textarea { cursor: text; }
 }
 
 /* =========================================================

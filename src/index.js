@@ -5,6 +5,7 @@ import App from "./App";
 import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/pages.css";
+import "./styles/three.css";
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";

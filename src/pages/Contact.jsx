@@ -9,6 +9,7 @@ import Icon from "../components/Icon";
 import { useTheme } from "../hooks/useTheme";
 import { profile, socials } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
+import { emit } from "../three/store";
 
 const channels = [
   {
@@ -143,6 +144,7 @@ export default function Contact() {
       .then(() => {
         form.current.reset();
         setStatus("sent");
+        emit("message-sent"); // the 3D paper plane takes off
       })
       .catch((err) => {
         console.error("Error sending email:", err);
@@ -157,6 +159,7 @@ export default function Contact() {
         title={t("contact.title")}
         accent={t("contact.accent")}
         lead={t("contact.lead")}
+        slot="contact-hero"
       />
 
       <section className="section" style={{ paddingTop: 0 }}>

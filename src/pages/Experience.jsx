@@ -5,13 +5,18 @@ import { Marquee, PageHero, SectionHeading } from "../components/Chrome";
 import { EASE, Reveal, SpotlightCard } from "../components/Motion";
 import Icon from "../components/Icon";
 import { CertificateButton } from "../components/CertificateViewer";
+import { Slot } from "../components/Chapter";
+import { useStage, useTracked } from "../three/StageContext";
+import { store } from "../three/store";
 import { experience, marquee, skills } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
 
 function TimelineItem({ job, index }) {
   const { t, L } = useLang();
+  const track = useTracked(`exp-job-${index}`);
   return (
     <motion.li
+      ref={track}
       className="tl__item"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -81,10 +86,12 @@ function Timeline() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
+  const { enabled } = useStage();
+  const track = useTracked("exp-timeline");
 
   return (
-    <section className="section" style={{ paddingTop: 0 }}>
-      <div className="container">
+    <section className="section" style={{ paddingTop: 0 }} ref={track}>
+      <div className={`container ${enabled ? "tl-layout" : ""}`}>
         <div className="tl" ref={ref}>
           <div className="tl__track">
             <motion.div className="tl__progress" style={{ scaleY }} />
@@ -95,6 +102,12 @@ function Timeline() {
             ))}
           </ol>
         </div>
+        {/* The career staircase glides in here from the hero and follows along */}
+        {enabled && (
+          <div className="tl-aside">
+            <Slot name="exp-aside" className="tl-aside__slot" />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -108,12 +121,15 @@ function Skills() {
   return (
     <section className="section">
       <div className="container">
-        <SectionHeading
-          eyebrow={t("exp.skills.eyebrow")}
-          title={t("exp.skills.title")}
-          accent={t("exp.skills.accent")}
-          lead={t("exp.skills.lead")}
-        />
+        <div className="section-split">
+          <SectionHeading
+            eyebrow={t("exp.skills.eyebrow")}
+            title={t("exp.skills.title")}
+            accent={t("exp.skills.accent")}
+            lead={t("exp.skills.lead")}
+          />
+          <Slot name="exp-skills" className="section-split__slot" />
+        </div>
         <div className="skills">
           <Reveal className="skills__tabs" role="tablist" aria-label={t("exp.skills.aria")}>
             {skills.map((s, i) => (
@@ -122,7 +138,10 @@ function Skills() {
                 role="tab"
                 aria-selected={active === i}
                 className={`skills__tab ${active === i ? "is-active" : ""}`}
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  store.ui.skillTab = i;
+                }}
               >
                 {active === i && (
                   <motion.span
@@ -185,6 +204,7 @@ export default function Experience() {
         title={t("exp.title")}
         accent={t("exp.accent")}
         lead={t("exp.lead")}
+        slot="exp-hero"
       />
       <Timeline />
       <Skills />

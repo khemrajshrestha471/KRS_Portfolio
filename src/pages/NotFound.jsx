@@ -5,12 +5,14 @@ import PageTransition from "../components/PageTransition";
 import { Magnetic, SplitText } from "../components/Motion";
 import Icon from "../components/Icon";
 import { useLang } from "../i18n/LanguageContext";
+import { Slot } from "../components/Chapter";
 
 export default function NotFound() {
   const { t } = useLang();
   return (
     <PageTransition>
       <section className="notfound container">
+        <Slot name="nf-slot" className="notfound__slot" />
         <motion.span
           className="notfound__code"
           initial={{ opacity: 0, scale: 0.8 }}
