@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkreact_porfolio_website_1=self.webpackChunkreact_porfolio_website_1||[]).push([[432],{9432:function(e,s,i){i.r(s),i.d(s,{default:function(){return a}});i(2791);var n=i(7806),t=i(422),r=i(432),l=i(184);function a(e){var s=e.theme;return(0,l.jsxs)(n.x,{multisampling:0,disableNormalPass:!0,children:[(0,l.jsx)(t.d,{mipmapBlur:!0,intensity:"light"===s?.35:.7,luminanceThreshold:.9,luminanceSmoothing:.2}),(0,l.jsx)(r.s,{offset:.3,darkness:"light"===s?.12:.4})]})}}}]);
+//# sourceMappingURL=432.3f580266.chunk.js.map

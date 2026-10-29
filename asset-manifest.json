@@ -1,7 +1,11 @@
 {
   "files": {
-    "main.css": "/static/css/main.8837d8f7.css",
-    "main.js": "/static/js/main.16817342.js",
+    "main.css": "/static/css/main.e3d42e0e.css",
+    "main.js": "/static/js/main.4aa79114.js",
+    "static/js/163.9acf03fd.chunk.js": "/static/js/163.9acf03fd.chunk.js",
+    "static/js/432.3f580266.chunk.js": "/static/js/432.3f580266.chunk.js",
+    "static/js/138.da815cf1.chunk.js": "/static/js/138.da815cf1.chunk.js",
+    "static/js/674.f0f040a2.chunk.js": "/static/js/674.f0f040a2.chunk.js",
     "static/media/me-about.jpg": "/static/media/me-about.d2afe7ad0ab5f47b024b.jpg",
     "static/media/audio-classification.png": "/static/media/audio-classification.d5f5125104d06b4855d6.png",
     "static/media/fifa.jpg": "/static/media/fifa.8307a4b71574f5218fbf.jpg",
@@ -12,6 +16,7 @@
     "static/media/cert-fagoon-ai.jpg": "/static/media/cert-fagoon-ai.ff71075a5af7b88a672d.jpg",
     "static/media/cert-fusemachines.jpg": "/static/media/cert-fusemachines.1956327e0df0324a2d0c.jpg",
     "static/media/thapathali.jpg": "/static/media/thapathali.29ec869fd61868dad8a7.jpg",
+    "static/media/me-3d.jpg": "/static/media/me-3d.b356ed20c045405520ec.jpg",
     "static/media/Khem_Raj_Shrestha_Resume.pdf": "/static/media/Khem_Raj_Shrestha_Resume.f9c1b5939b88d590c4a8.pdf",
     "static/media/note-taking.jpg": "/static/media/note-taking.95e88a54df6e394ef19e.jpg",
     "static/media/me.jpg": "/static/media/me.cf898800d2eea0b4b055.jpg",
@@ -22,11 +27,15 @@
     "static/media/cert-fusemachines-thumb.jpg": "/static/media/cert-fusemachines-thumb.9a1f75ef23037270cffa.jpg",
     "static/media/cert-fagoon-ai-thumb.jpg": "/static/media/cert-fagoon-ai-thumb.e1ff2b8463c2ed8212c3.jpg",
     "index.html": "/index.html",
-    "main.8837d8f7.css.map": "/static/css/main.8837d8f7.css.map",
-    "main.16817342.js.map": "/static/js/main.16817342.js.map"
+    "main.e3d42e0e.css.map": "/static/css/main.e3d42e0e.css.map",
+    "main.4aa79114.js.map": "/static/js/main.4aa79114.js.map",
+    "163.9acf03fd.chunk.js.map": "/static/js/163.9acf03fd.chunk.js.map",
+    "432.3f580266.chunk.js.map": "/static/js/432.3f580266.chunk.js.map",
+    "138.da815cf1.chunk.js.map": "/static/js/138.da815cf1.chunk.js.map",
+    "674.f0f040a2.chunk.js.map": "/static/js/674.f0f040a2.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.8837d8f7.css",
-    "static/js/main.16817342.js"
+    "static/css/main.e3d42e0e.css",
+    "static/js/main.4aa79114.js"
   ]
 }
