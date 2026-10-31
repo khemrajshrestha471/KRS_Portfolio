@@ -54,6 +54,54 @@ function RoleRotator({ roles }) {
   );
 }
 
+/*
+ * Hero highlights: short bullet facts. A glowing highlight slides from point
+ * to point on its own; hovering a point jumps there and pauses the cycle.
+ */
+function HeroPoints() {
+  const { L } = useLang();
+  const items = profile.highlights;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setInterval(() => setActive((i) => (i + 1) % items.length), 2400);
+    return () => clearInterval(id);
+  }, [paused, items.length]);
+
+  return (
+    <motion.ul
+      className="hero__points"
+      initial="hidden"
+      animate="show"
+      variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 1.35 } } }}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {items.map((item, i) => (
+        <motion.li
+          key={item.icon}
+          className={`hero__point ${i === active ? "is-active" : ""}`}
+          variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}
+          onMouseEnter={() => {
+            setActive(i);
+            setPaused(true);
+          }}
+        >
+          {i === active && (
+            <motion.span layoutId="hero-point" className="hero__point-bg" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+          )}
+          <span className="hero__point-icon">
+            <Icon name={item.icon} />
+          </span>
+          <span className="hero__point-text">{L(item.text)}</span>
+          <span className="hero__point-dot" aria-hidden="true" />
+        </motion.li>
+      ))}
+    </motion.ul>
+  );
+}
+
 /* Floating callouts around the hero visual (portrait in 2D, 3D logo otherwise). */
 function HeroChips() {
   const { t } = useLang();
@@ -118,6 +166,8 @@ function HeroContent({ fade, lift }) {
           >
             {L(profile.intro)}
           </motion.p>
+
+          <HeroPoints />
 
           <motion.div
             className="hero__ctas"
@@ -489,21 +539,6 @@ function FeaturedProjects() {
   );
 }
 
-/* The logo returns for a closing beat — click it to spin. */
-function Outro() {
-  const { t } = useLang();
-  const { enabled } = useStage();
-  if (!enabled) return null;
-  return (
-    <section className="section outro">
-      <div className="container outro__inner">
-        <Slot name="home-outro-logo" className="outro__slot" />
-        <p className="outro__hint mono">{t("home.outro.hint")}</p>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <PageTransition>
@@ -516,7 +551,6 @@ export default function Home() {
       <NowSection />
       <StatsSection />
       <ServicesSection />
-      <Outro />
     </PageTransition>
   );
 }

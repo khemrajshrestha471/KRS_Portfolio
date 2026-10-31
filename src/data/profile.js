@@ -41,21 +41,26 @@ export const profile = {
     de: ["M.Sc.-Student am KIT", "Software Engineer", "Mentor", "Registered Computer Engineer", "KI/ML-Enthusiast"],
   },
   intro: {
-    en: "I build reliable, well-engineered software — from full-stack web platforms to production ML systems. Currently pursuing my Master's in Computer Science at the Karlsruhe Institute of Technology and working as a student assistant (HiWi) in the Modelling for Continuous Software Engineering (MCSE) group.",
-    de: "Ich entwickle zuverlässige, sauber konstruierte Software — von Full-Stack-Webplattformen bis zu produktiven ML-Systemen. Derzeit studiere ich Informatik (M.Sc.) am Karlsruher Institut für Technologie und arbeite als studentische Hilfskraft (HiWi) in der Gruppe Modelling for Continuous Software Engineering (MCSE).",
+    en: "I build reliable web platforms and production ML systems — clean code, measurable results.",
+    de: "Ich baue zuverlässige Webplattformen und produktive ML-Systeme — sauberer Code, messbare Ergebnisse.",
   },
+  // Home hero bullet points (icon names come from components/Icon.jsx)
+  highlights: [
+    { icon: "school", text: { en: "M.Sc. Computer Science · KIT", de: "M.Sc. Informatik · KIT" } },
+    { icon: "research", text: { en: "HiWi · MCSE research group", de: "HiWi · Forschungsgruppe MCSE" } },
+    { icon: "code", text: { en: "3 industry roles · full-stack & ML", de: "3 Industrie-Rollen · Full-Stack & ML" } },
+    { icon: "badge", text: { en: "Registered Engineer · NEC", de: "Registered Engineer · NEC" } },
+  ],
   bio: {
     en: [
-      "I'm a Computer Engineer from Nepal, now based in Karlsruhe, Germany, where I'm pursuing an M.Sc. in Computer Science at the Karlsruhe Institute of Technology (KIT) — one of Germany's leading technical universities.",
-      "Alongside my studies, I work as a student assistant (HiWi) in the Modelling for Continuous Software Engineering (MCSE) group at KIT, where I contribute to research-driven software engineering work.",
-      "Before moving to Germany, I spent several months shipping production software in Kathmandu — building AI-powered SaaS at Fusemachines, secure API platforms at Fagoon AI, and rebuilding my campus's public website with Next.js. I'm a registered Computer Engineer with the Nepal Engineering Council.",
-      "I care about clean architecture, measurable performance, and software that's pleasant to use. Outside of code, I love building communities — as a Microsoft Gold Student Ambassador, AWS Cloud Club representative, and tech-club coordinator, I've reached well over a thousand fellow students. And when I'm away from the keyboard, I'm usually travelling — seven countries and counting.",
+      "Computer Engineer from Nepal, now doing my M.Sc. in Computer Science at KIT in Karlsruhe.",
+      "I work as a HiWi in KIT's MCSE group. Before that, I shipped production software at Fusemachines, Fagoon AI and IOE Thapathali — AI-powered SaaS, secure APIs and a campus website.",
+      "I care about clean architecture and measurable performance — and I've reached 1,000+ students through Microsoft, AWS and campus tech communities.",
     ],
     de: [
-      "Ich bin Computer Engineer aus Nepal und lebe heute in Karlsruhe, wo ich am Karlsruher Institut für Technologie (KIT) — einer der führenden technischen Universitäten Deutschlands — meinen Master in Informatik mache.",
-      "Neben dem Studium arbeite ich als studentische Hilfskraft (HiWi) in der Gruppe Modelling for Continuous Software Engineering (MCSE) am KIT und trage dort zu forschungsnaher Softwareentwicklung bei.",
-      "Vor meinem Umzug nach Deutschland habe ich mehrere Monate lang produktive Software in Kathmandu entwickelt — KI-gestützte SaaS bei Fusemachines, sichere API-Plattformen bei Fagoon AI und die Neuentwicklung der Website meines Campus mit Next.js. Beim Nepal Engineering Council bin ich als Computer Engineer registriert.",
-      "Mir sind saubere Architektur, messbare Performance und angenehm nutzbare Software wichtig. Abseits des Codes baue ich gern Communities auf — als Microsoft Gold Student Ambassador, Vertreter des AWS Cloud Club und Koordinator eines Tech-Clubs habe ich weit über tausend Studierende erreicht. Und wenn ich nicht an der Tastatur sitze, bin ich meist auf Reisen — sieben Länder und es werden mehr.",
+      "Computer Engineer aus Nepal, heute im M.Sc. Informatik am KIT in Karlsruhe.",
+      "Ich arbeite als HiWi in der MCSE-Gruppe des KIT. Davor habe ich produktive Software bei Fusemachines, Fagoon AI und dem IOE Thapathali entwickelt — KI-gestützte SaaS, sichere APIs und eine Campus-Website.",
+      "Mir sind saubere Architektur und messbare Performance wichtig — und über Microsoft-, AWS- und Campus-Communities habe ich mehr als 1.000 Studierende erreicht.",
     ],
   },
 };

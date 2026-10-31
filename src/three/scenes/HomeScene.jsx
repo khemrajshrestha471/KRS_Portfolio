@@ -10,7 +10,7 @@ import { projects } from "../../data/profile";
 import PHOTO from "../../assets/me-3d.jpg";
 
 /*
- * Home: logo (intro, returns in the outro) → globe flight (journey) →
+ * Home: logo (intro) → globe flight (journey) →
  * laptop showing featured projects (craft). Each object lives in a DOM slot
  * inside its sticky chapter, so it stays on screen while the chapter plays.
  */
@@ -30,7 +30,7 @@ export default function HomeScene({ theme }) {
 
   return (
     <>
-      <Anchored slot={["home-logo", "home-outro-logo"]} fill={0.8}>
+      <Anchored slot="home-logo" fill={0.8}>
         <group ref={logoGroup}>
           <LogoMark theme={theme} photo={PHOTO} />
         </group>

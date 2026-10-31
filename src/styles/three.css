@@ -211,10 +211,6 @@ html.has-3d .bg__blob { opacity: calc(var(--blob-opacity) * 0.55); }
 
 .craft__all:hover { color: var(--text); gap: 12px; }
 
-/* Outro */
-.outro__inner { display: grid; justify-items: center; gap: 10px; }
-.outro__slot { width: min(70vw, 340px); }
-.outro__hint { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--text-faint); }
 
 /* =========================================================
    Phones & tablets

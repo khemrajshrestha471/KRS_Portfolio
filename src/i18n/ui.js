@@ -83,7 +83,6 @@ export const ui = {
     "home.craft.title": "Built with care,",
     "home.craft.accent": "shipped to production.",
     "home.craft.open": "View project",
-    "home.outro.hint": "Give it a spin ↻",
 
     // About
     "about.eyebrow": "About me",
@@ -266,7 +265,6 @@ export const ui = {
     "home.craft.title": "Mit Sorgfalt gebaut,",
     "home.craft.accent": "produktiv im Einsatz.",
     "home.craft.open": "Projekt ansehen",
-    "home.outro.hint": "Zum Drehen anklicken ↻",
 
     // About
     "about.eyebrow": "Über mich",
