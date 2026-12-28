@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Anchored } from "../lib";
 import { springTo } from "../math";
 import { get, store } from "../store";
@@ -19,6 +19,8 @@ export default function HomeScene({ theme }) {
   const globe = useRef({ lon: 85.3, lat: 27.7, arc: 0, pins: 0 });
   const laptop = useRef({ open: 0, screen: 0, turn: -0.55 });
   const logoGroup = useRef();
+  const narrow = useThree((s) => s.size.width <= 900);
+  const phone = useThree((s) => s.size.width <= 600);
   const screens = useMemo(() => projects.filter((p) => p.featured).map((p) => p.image), []);
 
   useFrame((_, dt) => {
@@ -56,8 +58,11 @@ export default function HomeScene({ theme }) {
       <Anchored slot="home-globe" fill={0.96}>
         <Globe theme={theme} ctrl={globe} />
       </Anchored>
-      <Anchored slot="home-laptop" fill={0.95}>
-        <Laptop theme={theme} screens={screens} ctrl={laptop} />
+      {/* Stacked layout: centre the open lid in its slot; on phones that slot is a flat strip, so fill its width. */}
+      <Anchored slot="home-laptop" fill={0.95} aspect={phone ? 1.25 : 1}>
+        <group position-y={narrow ? -0.2 : 0}>
+          <Laptop theme={theme} screens={screens} ctrl={laptop} />
+        </group>
       </Anchored>
     </>
   );

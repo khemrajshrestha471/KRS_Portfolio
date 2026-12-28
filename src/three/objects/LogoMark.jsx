@@ -1,6 +1,7 @@
 import React, { Suspense, useMemo, useRef } from "react";
+import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { Image, RoundedBox } from "@react-three/drei";
+import { Image, RoundedBox, useTexture } from "@react-three/drei";
 import { Capsule, Chrome, damp, PALETTE, useGradientTexture } from "../lib";
 import { store } from "../store";
 
@@ -13,6 +14,28 @@ import { store } from "../store";
  */
 const S = 1 / 64;
 const P = (x, y, z = 0) => [(x - 32) * S, (32 - y) * S, z];
+
+function Photo({ url }) {
+  // Sample the full-size photo directly: the default mipmaps blend in a
+  // half-size copy, which looks soft at the size the tile is shown.
+  const texture = useTexture(url, (t) => {
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearFilter;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.needsUpdate = true;
+  });
+  return (
+    <Image
+      texture={texture}
+      position={[0, 0, -5 * S - 0.002]}
+      rotation={[0, Math.PI, 0]}
+      scale={[50 * S, 50 * S]}
+      radius={0.12}
+      transparent
+      toneMapped={false}
+    />
+  );
+}
 
 export default function LogoMark({ theme = "dark", float = true, glow, photo }) {
   const root = useRef();
@@ -72,15 +95,7 @@ export default function LogoMark({ theme = "dark", float = true, glow, photo }) 
       {/* Photo inlaid in the back of the tile (rounded, slightly inset from the edge) */}
       {photo && (
         <Suspense fallback={null}>
-          <Image
-            url={photo}
-            position={[0, 0, -5 * S - 0.002]}
-            rotation={[0, Math.PI, 0]}
-            scale={[50 * S, 50 * S]}
-            radius={0.12}
-            transparent
-            toneMapped={false}
-          />
+          <Photo url={photo} />
         </Suspense>
       )}
 

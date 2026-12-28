@@ -20,16 +20,17 @@ export function latLon(lat, lon, r = 1) {
 
 /*
  * Converts a tracked DOM element's screen rect into world units on the z=0
- * plane. `size` is the slot's smaller side, so objects modelled to fit a
- * 1×1 box fill the slot when scaled by it.
+ * plane. `s` is the slot's smaller side, so objects modelled to fit a
+ * 1×1 box fill the slot when scaled by it. Objects that are wider than tall
+ * can pass their `aspect` (width / height) to make full use of a flat slot.
  */
-export function slotToWorld(rect, viewport, size) {
+export function slotToWorld(rect, viewport, size, aspect = 1) {
   const kx = viewport.width / size.width;
   const ky = viewport.height / size.height;
   return {
     x: (rect.cx - size.width / 2) * kx,
     y: -(rect.cy - size.height / 2) * ky,
-    s: Math.min(rect.w * kx, rect.h * ky),
+    s: Math.min(rect.w * kx, rect.h * ky * aspect),
   };
 }
 
@@ -51,7 +52,7 @@ function activeSlot(names) {
  * `fill` = fraction of the slot the 1×1 object should occupy.
  * `presence` (0..1, ref) lets scenes fade an object in/out by scale.
  */
-export function Anchored({ slot, fill = 0.9, lambda = 7, presence, children, ...props }) {
+export function Anchored({ slot, fill = 0.9, aspect = 1, lambda = 7, presence, children, ...props }) {
   const ref = useRef();
   const { viewport, size } = useThree();
   const names = useMemo(() => (Array.isArray(slot) ? slot : [slot]), [slot]);
@@ -67,7 +68,7 @@ export function Anchored({ slot, fill = 0.9, lambda = 7, presence, children, ...
     let ty = g.position.y;
     let ts = 0;
     if (r) {
-      const w = slotToWorld(r, vp, size);
+      const w = slotToWorld(r, vp, size, aspect);
       tx = w.x;
       ty = w.y;
       ts = w.s * fill * (presence ? presence.current : 1);

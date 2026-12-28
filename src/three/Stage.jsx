@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useMemo, useState } from "react";
+import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { useTheme } from "../hooks/useTheme";
@@ -19,18 +19,33 @@ const Effects = lazy(() => import("./Effects"));
 
 /*
  * Quality tiers. Start from a device guess, then step down if the FPS is low.
- * Never back up: every switch resizes the canvas, which itself causes a hitch.
+ * Never back up: every switch causes a hitch of its own.
+ * Lower tiers drop effects first; resolution always stays high enough to look
+ * sharp (`dpr` = laptops, `phoneDpr` = phones, whose screens are much denser).
  */
 const TIERS = [
-  { name: "low", dpr: 1, post: false, atmosphere: 0.4 },
-  { name: "mid", dpr: 1.5, post: false, atmosphere: 0.7 },
-  { name: "high", dpr: 2, post: true, atmosphere: 1 },
+  { name: "low", dpr: 1.5, phoneDpr: 2, post: false, atmosphere: 0.4 },
+  { name: "mid", dpr: 1.5, phoneDpr: 2.5, post: false, atmosphere: 0.7 },
+  { name: "high", dpr: 2, phoneDpr: 2.5, post: true, atmosphere: 1 },
 ];
 
+const isPhone = () => window.matchMedia("(pointer: coarse)").matches;
+
+/* Watches the FPS, but not while a page is still loading — that is always slow and says nothing about the device. */
+const SETTLE_MS = 6000;
+
+function QualityGuard({ onDecline }) {
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setSettled(true), SETTLE_MS);
+    return () => clearTimeout(id);
+  }, []);
+  return settled ? <PerformanceMonitor onDecline={onDecline} /> : null;
+}
+
 function initialTier() {
-  const coarse = window.matchMedia("(pointer: coarse)").matches;
   const cores = navigator.hardwareConcurrency || 4;
-  if (coarse) return cores >= 8 ? 1 : 0;
+  if (isPhone()) return cores >= 8 ? 1 : 0;
   return cores >= 6 ? 2 : 1;
 }
 
@@ -59,8 +74,8 @@ export default function Stage({ path }) {
   return (
     <div className="stage" aria-hidden="true">
       <Canvas
-        dpr={[1, tier.dpr]}
-        gl={{ antialias: tierIndex > 0, alpha: true, powerPreference: "high-performance", stencil: false }}
+        dpr={[1, isPhone() ? tier.phoneDpr : tier.dpr]}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}
         camera={{ position: [0, 0, 10], fov: 35, near: 0.1, far: 60 }}
         resize={{ scroll: false }}
         eventSource={eventSource}
@@ -71,9 +86,7 @@ export default function Stage({ path }) {
           gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
         }}
       >
-        <PerformanceMonitor
-          onDecline={() => setTierIndex((i) => Math.max(0, i - 1))}
-        />
+        <QualityGuard key={`guard-${path}`} onDecline={() => setTierIndex((i) => Math.max(0, i - 1))} />
         <Rig />
         <Studio theme={theme} />
         <Warmup key={path} post={tier.post}>
