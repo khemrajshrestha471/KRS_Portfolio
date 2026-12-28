@@ -1,13 +1,14 @@
 {
   "files": {
-    "main.css": "/static/css/main.afb1b40d.css",
-    "main.js": "/static/js/main.956b3c86.js",
-    "static/js/163.8754013f.chunk.js": "/static/js/163.8754013f.chunk.js",
+    "main.css": "/static/css/main.d5b21e47.css",
+    "main.js": "/static/js/main.df27bbf7.js",
+    "static/js/569.e58077e5.chunk.js": "/static/js/569.e58077e5.chunk.js",
     "static/js/432.3f580266.chunk.js": "/static/js/432.3f580266.chunk.js",
     "static/js/138.da815cf1.chunk.js": "/static/js/138.da815cf1.chunk.js",
     "static/js/674.f0f040a2.chunk.js": "/static/js/674.f0f040a2.chunk.js",
     "static/media/me-about.jpg": "/static/media/me-about.d2afe7ad0ab5f47b024b.jpg",
     "static/media/audio-classification.png": "/static/media/audio-classification.d5f5125104d06b4855d6.png",
+    "static/media/me-landing-web.jpg": "/static/media/me-landing-web.21b2f4ad11171ea382df.jpg",
     "static/media/fifa.jpg": "/static/media/fifa.8307a4b71574f5218fbf.jpg",
     "static/media/Khem_Raj_Shrestha_Resume.pdf": "/static/media/Khem_Raj_Shrestha_Resume.72f6558d07332992f02f.pdf",
     "static/media/photo-de-web.jpg": "/static/media/photo-de-web.cfca604c4deaa35aa8ca.jpg",
@@ -17,9 +18,8 @@
     "static/media/cert-fagoon-ai.jpg": "/static/media/cert-fagoon-ai.ff71075a5af7b88a672d.jpg",
     "static/media/cert-fusemachines.jpg": "/static/media/cert-fusemachines.1956327e0df0324a2d0c.jpg",
     "static/media/thapathali.jpg": "/static/media/thapathali.29ec869fd61868dad8a7.jpg",
-    "static/media/me-3d.jpg": "/static/media/me-3d.b356ed20c045405520ec.jpg",
     "static/media/note-taking.jpg": "/static/media/note-taking.95e88a54df6e394ef19e.jpg",
-    "static/media/me.jpg": "/static/media/me.cf898800d2eea0b4b055.jpg",
+    "static/media/me-tile.jpg": "/static/media/me-tile.a6c69e32a3d29b49ee68.jpg",
     "static/media/npm.jpg": "/static/media/npm.25ab0f5b56ceac6a5679.jpg",
     "static/media/document-classification.jpg": "/static/media/document-classification.c3d31ce987316f631e32.jpg",
     "static/media/proctoring.jpg": "/static/media/proctoring.e26588f1fe740ec44359.jpg",
@@ -27,15 +27,15 @@
     "static/media/cert-fusemachines-thumb.jpg": "/static/media/cert-fusemachines-thumb.9a1f75ef23037270cffa.jpg",
     "static/media/cert-fagoon-ai-thumb.jpg": "/static/media/cert-fagoon-ai-thumb.e1ff2b8463c2ed8212c3.jpg",
     "index.html": "/index.html",
-    "main.afb1b40d.css.map": "/static/css/main.afb1b40d.css.map",
-    "main.956b3c86.js.map": "/static/js/main.956b3c86.js.map",
-    "163.8754013f.chunk.js.map": "/static/js/163.8754013f.chunk.js.map",
+    "main.d5b21e47.css.map": "/static/css/main.d5b21e47.css.map",
+    "main.df27bbf7.js.map": "/static/js/main.df27bbf7.js.map",
+    "569.e58077e5.chunk.js.map": "/static/js/569.e58077e5.chunk.js.map",
     "432.3f580266.chunk.js.map": "/static/js/432.3f580266.chunk.js.map",
     "138.da815cf1.chunk.js.map": "/static/js/138.da815cf1.chunk.js.map",
     "674.f0f040a2.chunk.js.map": "/static/js/674.f0f040a2.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.afb1b40d.css",
-    "static/js/main.956b3c86.js"
+    "static/css/main.d5b21e47.css",
+    "static/js/main.df27bbf7.js"
   ]
 }
