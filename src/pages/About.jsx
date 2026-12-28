@@ -9,7 +9,7 @@ import Flag from "../components/Flag";
 import { Slot } from "../components/Chapter";
 import { credentials, education, externalLinks, leadership, profile, travel } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
-import PORTRAIT from "../assets/me.jpg";
+import PORTRAIT from "../assets/me-landing-web.jpg";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
 
 const facts = [
@@ -25,14 +25,13 @@ function Story() {
   const { t, L } = useLang();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(8% 8% 8% 8% round 28px)", "inset(0% 0% 0% 0% round 28px)"]);
 
   return (
     <section className="section" ref={ref} style={{ paddingTop: 0 }}>
       <div className="container about-story">
         <motion.div className="about-story__media" style={{ clipPath: clip }}>
-          <motion.img src={PORTRAIT} alt="Khem Raj Shrestha" style={{ y: imgY, scale: 1.18 }} />
+          <img src={PORTRAIT} alt="Khem Raj Shrestha" width="1536" height="2048" />
           <div className="about-story__badge">
             <span className="pulse-dot" />
             {t("about.badge")}
@@ -172,7 +171,7 @@ function Credentials() {
   );
 }
 
-const STAMP_TILT = [-6, 4, -3, 7, -5, 3, -8];
+const STAMP_TILT = [-6, 4, -3, 7, -5, 3, -8, 5];
 const STAMP_TONE = ["accent", "accent-2", "accent-3"];
 
 /*

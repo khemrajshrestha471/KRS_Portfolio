@@ -22,6 +22,7 @@ export const PLACES = [
   { id: "AT", lat: 48.2082, lon: 16.3738 },
   { id: "NL", lat: 52.3676, lon: 4.9041 },
   { id: "LU", lat: 49.6116, lon: 6.1319 },
+  { id: "CZ", lat: 50.0755, lon: 14.4378 },
 ];
 
 const R = 0.5;

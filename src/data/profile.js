@@ -258,6 +258,7 @@ export const travel = {
     { code: "AT", name: { en: "Austria", de: "Österreich" } },
     { code: "NL", name: { en: "Netherlands", de: "Niederlande" } },
     { code: "LU", name: { en: "Luxembourg", de: "Luxemburg" } },
+    { code: "CZ", name: { en: "Czech Republic", de: "Tschechien" } },
   ],
 };
 

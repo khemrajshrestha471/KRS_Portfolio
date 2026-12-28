@@ -533,7 +533,7 @@
 .about-story__media {
   position: sticky;
   top: calc(var(--nav-h) + 24px);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4; /* same as the photo, so it is never cropped */
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
@@ -542,7 +542,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
 }
 
 .about-story__badge {
@@ -1272,7 +1271,7 @@ button.channel__action:hover { color: var(--text); border-color: var(--accent); 
   display: grid;
   justify-items: center;
   gap: 2px;
-  padding: 16px 10px 12px;
+  padding: 16px 6px 12px;
   border-radius: 14px;
   border: 2px dashed color-mix(in srgb, var(--tone) 70%, transparent);
   background: color-mix(in srgb, var(--tone) 8%, transparent);
@@ -1323,7 +1322,7 @@ button.channel__action:hover { color: var(--text); border-color: var(--accent); 
 
 .stamp__flag { margin-bottom: 6px; }
 
-.stamp__name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+.stamp__name { font-weight: 600; font-size: 0.85rem; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
 
 .stamp__note {
   font-size: 0.62rem;

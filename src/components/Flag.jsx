@@ -31,6 +31,7 @@ const FLAGS = {
   AT: { body: stripesH(["#C8102E", "#FFFFFF", "#C8102E"]) },
   NL: { body: stripesH(["#AE1C28", "#FFFFFF", "#21468B"]) },
   LU: { body: stripesH(["#EF3340", "#FFFFFF", "#00A3E0"]) },
+  CZ: { body: <>{stripesH(["#FFFFFF", "#D7141A"])}<path d="M0 0L15 10L0 20Z" fill="#11457E" /></> },
   CH: {
     square: true,
     body: (

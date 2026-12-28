@@ -7,7 +7,7 @@ import LogoMark from "../objects/LogoMark";
 import Globe from "../objects/Globe";
 import Laptop from "../objects/Laptop";
 import { projects } from "../../data/profile";
-import PHOTO from "../../assets/me-3d.jpg";
+import PHOTO from "../../assets/me-tile.jpg";
 
 /*
  * Home: logo (intro) → globe flight (journey) →

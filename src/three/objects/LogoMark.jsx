@@ -78,6 +78,7 @@ export default function LogoMark({ theme = "dark", float = true, glow, photo }) 
             rotation={[0, Math.PI, 0]}
             scale={[50 * S, 50 * S]}
             radius={0.12}
+            transparent
             toneMapped={false}
           />
         </Suspense>
