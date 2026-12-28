@@ -23,7 +23,7 @@ import { useLang } from "../i18n/LanguageContext";
 import { useStage } from "../three/StageContext";
 import { craft, journey } from "../three/story";
 import { store } from "../three/store";
-import PORTRAIT from "../assets/me-about.jpg";
+import PORTRAIT from "../assets/me-about.webp";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
 
 const FEATURED = projects.filter((p) => p.featured);

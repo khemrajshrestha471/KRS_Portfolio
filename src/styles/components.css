@@ -135,6 +135,13 @@
    Navbar
    ========================================================= */
 .nav {
+  /* Violet → blue → cyan, the same sweep as the logo, mixed into the theme's surface */
+  --nav-tint: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--accent) 34%, var(--bg-elev)),
+    color-mix(in srgb, color-mix(in srgb, var(--accent), var(--accent-2)) 24%, var(--bg-elev)) 55%,
+    color-mix(in srgb, var(--accent-2) 26%, var(--bg-elev))
+  );
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
@@ -184,6 +191,8 @@
 .nav__logo-text em { color: var(--accent); font-style: normal; }
 
 .nav__links {
+  position: relative;
+  isolation: isolate;
   display: flex;
   gap: 4px;
   padding: 6px;
@@ -197,8 +206,21 @@
 
 .nav--scrolled .nav__links {
   box-shadow: var(--shadow);
-  background: color-mix(in srgb, var(--bg-elev) 75%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
+
+/* Gradients can't transition, so the tint sits on its own layer and fades in */
+.nav__links::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nav-tint);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+.nav--scrolled .nav__links::before { opacity: 0.92; }
 
 .nav__link {
   position: relative;
@@ -324,6 +346,20 @@
 @media (max-width: 900px) {
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: block; }
+
+  /* Content scrolls right behind the bar here, so give it a solid backing */
+  .nav { padding-block: 7px; }
+  .nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--nav-tint);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 40%, transparent), 0 10px 24px -16px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .nav--scrolled::before { opacity: 1; }
 }
 
 /* =========================================================
@@ -788,6 +824,11 @@ body:not(.has-cursor) .gc { display: none; }
   user-select: none;
   /* Decorative only: its tall glyph box overlaps the bottom bar, so never let it take clicks */
   pointer-events: none;
+}
+
+/* Phones: room for the chat button that appears at the end of the page */
+@media (max-width: 900px) {
+  .footer__bottom { margin-bottom: 52px; }
 }
 
 @media (max-width: 900px) {

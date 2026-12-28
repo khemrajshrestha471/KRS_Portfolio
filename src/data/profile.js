@@ -3,21 +3,21 @@
 // Translatable text is written as { en: "…", de: "…" }; plain strings are
 // shown as-is in both languages (names, tech terms, links).
 
-import IMG_PERF from "../assets/performance-tracker.png";
-import IMG_DOC from "../assets/document-classification.jpg";
-import IMG_NOTE from "../assets/note-taking.jpg";
-import IMG_LNN from "../assets/audio-classification.png";
-import IMG_MERO from "../assets/meroSpace.png";
-import IMG_PROCTOR from "../assets/proctoring.jpg";
-import IMG_FIFA from "../assets/fifa.jpg";
-import IMG_NPM from "../assets/npm.jpg";
-import IMG_TCIOE from "../assets/thapathali.jpg";
+import IMG_PERF from "../assets/performance-tracker.webp";
+import IMG_DOC from "../assets/document-classification.webp";
+import IMG_NOTE from "../assets/note-taking.webp";
+import IMG_LNN from "../assets/audio-classification.webp";
+import IMG_MERO from "../assets/meroSpace.webp";
+import IMG_PROCTOR from "../assets/proctoring.webp";
+import IMG_FIFA from "../assets/fifa.webp";
+import IMG_NPM from "../assets/npm.webp";
+import IMG_TCIOE from "../assets/thapathali.webp";
 import IMG_TRAVEL from "../assets/photo-de-web.jpg";
-import CERT_FAGOON from "../assets/cert-fagoon-ai.jpg";
+import CERT_FAGOON from "../assets/cert-fagoon-ai.webp";
 import CERT_FAGOON_THUMB from "../assets/cert-fagoon-ai-thumb.jpg";
-import CERT_FUSE from "../assets/cert-fusemachines.jpg";
+import CERT_FUSE from "../assets/cert-fusemachines.webp";
 import CERT_FUSE_THUMB from "../assets/cert-fusemachines-thumb.jpg";
-import CERT_IOE from "../assets/cert-ioe-thapathali.jpg";
+import CERT_IOE from "../assets/cert-ioe-thapathali.webp";
 import CERT_IOE_THUMB from "../assets/cert-ioe-thapathali-thumb.jpg";
 
 const KIT = { en: "Karlsruhe Institute of Technology (KIT)", de: "Karlsruher Institut für Technologie (KIT)" };
@@ -55,12 +55,12 @@ export const profile = {
     en: [
       "Computer Engineer from Nepal, now doing my M.Sc. in Computer Science at KIT in Karlsruhe.",
       "I work as a HiWi in KIT's MCSE group. Before that, I shipped production software at Fusemachines, Fagoon AI and IOE Thapathali — AI-powered SaaS, secure APIs and a campus website.",
-      "I care about clean architecture and measurable performance — and I've reached 1,000+ students through Microsoft, AWS and campus tech communities.",
+      "I care about clean architecture and measurable performance — and I've reached 1,500+ students through Microsoft, AWS and campus tech communities.",
     ],
     de: [
       "Computer Engineer aus Nepal, heute im M.Sc. Informatik am KIT in Karlsruhe.",
       "Ich arbeite als HiWi in der MCSE-Gruppe des KIT. Davor habe ich produktive Software bei Fusemachines, Fagoon AI und dem IOE Thapathali entwickelt — KI-gestützte SaaS, sichere APIs und eine Campus-Website.",
-      "Mir sind saubere Architektur und messbare Performance wichtig — und über Microsoft-, AWS- und Campus-Communities habe ich mehr als 1.000 Studierende erreicht.",
+      "Mir sind saubere Architektur und messbare Performance wichtig — und über Microsoft-, AWS- und Campus-Communities habe ich mehr als 1.500 Studierende erreicht.",
     ],
   },
 };
@@ -267,8 +267,8 @@ export const leadership = [
     title: "Gold Student Ambassador",
     org: "Microsoft",
     detail: {
-      en: "Led 8 events, organized 2 hackathons and built a community with 1000+ reach.",
-      de: "8 Events geleitet, 2 Hackathons organisiert und eine Community mit über 1000 Personen Reichweite aufgebaut.",
+      en: "Led 8 events, organized 2 hackathons and built a community with 1500+ reach.",
+      de: "8 Events geleitet, 2 Hackathons organisiert und eine Community mit über 1500 Personen Reichweite aufgebaut.",
     },
   },
   {

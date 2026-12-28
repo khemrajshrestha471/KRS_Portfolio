@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { navLinks, socials, externalLinks, profile } from "../data/profile";
@@ -7,6 +7,7 @@ import Icon from "./Icon";
 import Logo from "./Logo";
 import { Magnetic, SplitText } from "./Motion";
 import { scrollToTop } from "../hooks/smoothScroll";
+import { useChatBubble } from "../hooks/useChatBubble";
 
 /* Live Karlsruhe time; the zone label tracks daylight saving (CET/CEST · MEZ/MESZ). */
 function useKarlsruheTime(locale) {
@@ -34,6 +35,8 @@ export default function Footer() {
   const { t, L, locale } = useLang();
   const { pathname } = useLocation();
   const time = useKarlsruheTime(locale);
+  const end = useRef(null);
+  useChatBubble(end);
   const year = new Date().getFullYear();
   // The "get in touch" CTA would just point back to the page you're on.
   const showCta = pathname !== "/contact";
@@ -133,7 +136,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer__giant" aria-hidden="true">
+      <div ref={end} className="footer__giant" aria-hidden="true">
         KHEM RAJ
       </div>
     </footer>

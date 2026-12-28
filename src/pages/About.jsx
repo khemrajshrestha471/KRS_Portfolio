@@ -9,7 +9,7 @@ import Flag from "../components/Flag";
 import { Slot } from "../components/Chapter";
 import { credentials, education, externalLinks, leadership, profile, travel } from "../data/profile";
 import { useLang } from "../i18n/LanguageContext";
-import PORTRAIT from "../assets/me-landing-web.jpg";
+import PORTRAIT from "../assets/me-landing-web.webp";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
 
 const facts = [
@@ -31,7 +31,7 @@ function Story() {
     <section className="section" ref={ref} style={{ paddingTop: 0 }}>
       <div className="container about-story">
         <motion.div className="about-story__media" style={{ clipPath: clip }}>
-          <img src={PORTRAIT} alt="Khem Raj Shrestha" width="1536" height="2048" />
+          <img src={PORTRAIT} alt="Khem Raj Shrestha" width="1200" height="1600" />
           <div className="about-story__badge">
             <span className="pulse-dot" />
             {t("about.badge")}
