@@ -1,8 +1,8 @@
 {
   "files": {
-    "main.css": "/static/css/main.8a233713.css",
-    "main.js": "/static/js/main.d7ce0dac.js",
-    "static/js/929.398232fb.chunk.js": "/static/js/929.398232fb.chunk.js",
+    "main.css": "/static/css/main.b1f60953.css",
+    "main.js": "/static/js/main.5a8d3364.js",
+    "static/js/929.0414622e.chunk.js": "/static/js/929.0414622e.chunk.js",
     "static/js/432.3f580266.chunk.js": "/static/js/432.3f580266.chunk.js",
     "static/js/339.0544136a.chunk.js": "/static/js/339.0544136a.chunk.js",
     "static/js/674.f0f040a2.chunk.js": "/static/js/674.f0f040a2.chunk.js",
@@ -27,15 +27,15 @@
     "static/media/cert-fusemachines-thumb.jpg": "/static/media/cert-fusemachines-thumb.9a1f75ef23037270cffa.jpg",
     "static/media/cert-fagoon-ai-thumb.jpg": "/static/media/cert-fagoon-ai-thumb.e1ff2b8463c2ed8212c3.jpg",
     "index.html": "/index.html",
-    "main.8a233713.css.map": "/static/css/main.8a233713.css.map",
-    "main.d7ce0dac.js.map": "/static/js/main.d7ce0dac.js.map",
-    "929.398232fb.chunk.js.map": "/static/js/929.398232fb.chunk.js.map",
+    "main.b1f60953.css.map": "/static/css/main.b1f60953.css.map",
+    "main.5a8d3364.js.map": "/static/js/main.5a8d3364.js.map",
+    "929.0414622e.chunk.js.map": "/static/js/929.0414622e.chunk.js.map",
     "432.3f580266.chunk.js.map": "/static/js/432.3f580266.chunk.js.map",
     "339.0544136a.chunk.js.map": "/static/js/339.0544136a.chunk.js.map",
     "674.f0f040a2.chunk.js.map": "/static/js/674.f0f040a2.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.8a233713.css",
-    "static/js/main.d7ce0dac.js"
+    "static/css/main.b1f60953.css",
+    "static/js/main.5a8d3364.js"
   ]
 }
