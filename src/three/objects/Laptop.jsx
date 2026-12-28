@@ -1,9 +1,9 @@
-import React, { useRef } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, RoundedBox, useTexture } from "@react-three/drei";
 import { Aluminium, clamp, damp, PALETTE } from "../lib";
-import { store } from "../store";
+import { get, store } from "../store";
 
 /*
  * Procedural laptop. Built ~3.4 units wide, then scaled to fit a 1×1 box.
@@ -49,10 +49,15 @@ function Keyboard() {
 function Screen({ screens, ctrl }) {
   const textures = useTexture(screens);
   const mats = useRef([]);
+  const gl = useThree((s) => s.gl);
   textures.forEach((t) => {
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
   });
+  // Upload the screenshots up front, not in the middle of a scroll.
+  useLayoutEffect(() => {
+    textures.forEach((t) => gl.initTexture(t));
+  }, [textures, gl]);
   useFrame(() => {
     const idx = ctrl.current.screen ?? 0;
     mats.current.forEach((m, i) => {
@@ -65,6 +70,26 @@ function Screen({ screens, ctrl }) {
       <meshBasicMaterial ref={(m) => (mats.current[i] = m)} map={tex} transparent toneMapped={false} />
     </mesh>
   ));
+}
+
+/* The soft shadow re-renders the scene every frame, so only run it while the laptop is on screen. */
+function Shadow({ theme }) {
+  const [active, setActive] = useState(false);
+  useFrame(() => {
+    const on = get("home-laptop").inView > 0;
+    if (on !== active) setActive(on);
+  });
+  return (
+    <ContactShadows
+      position={[0, -0.9, 0]}
+      scale={7}
+      blur={2.6}
+      opacity={theme === "light" ? 0.35 : 0.6}
+      far={3}
+      frames={active ? Infinity : 0}
+      resolution={256}
+    />
+  );
 }
 
 export default function Laptop({ theme = "dark", screens, ctrl }) {
@@ -118,7 +143,7 @@ export default function Laptop({ theme = "dark", screens, ctrl }) {
           </group>
         </group>
       </group>
-      <ContactShadows position={[0, -0.9, 0]} scale={7} blur={2.6} opacity={theme === "light" ? 0.35 : 0.6} far={3} frames={Infinity} resolution={256} />
+      <Shadow theme={theme} />
     </group>
   );
 }

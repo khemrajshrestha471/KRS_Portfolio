@@ -22,6 +22,7 @@ import { marquee, now, profile, projects, services, socials, stats, travel } fro
 import { useLang } from "../i18n/LanguageContext";
 import { useStage } from "../three/StageContext";
 import { craft, journey } from "../three/story";
+import { store } from "../three/store";
 import PORTRAIT from "../assets/me-about.jpg";
 import RESUME from "../assets/Khem_Raj_Shrestha_Resume.pdf";
 
@@ -129,7 +130,82 @@ function HeroChips() {
   ));
 }
 
-function HeroContent({ fade, lift }) {
+/*
+ * Drag the 3D tile sideways to turn it by hand; on release it eases to the
+ * nearest face. A tap/click (or Enter) turns it to the other face.
+ */
+function HeroFlip({ hint }) {
+  const { t } = useLang();
+  const drag = useRef(null);
+  const dragged = useRef(false);
+
+  useEffect(() => {
+    Object.assign(store.heroFlip, { now: 0, v: 0, turn: null, dragging: false });
+  }, []);
+
+  const onDown = (e) => {
+    dragged.current = false;
+    if (!e.isPrimary || e.button !== 0) return;
+    drag.current = { x: e.clientX, from: store.heroFlip.now, width: e.currentTarget.offsetWidth };
+  };
+  const onMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!dragged.current) {
+      if (Math.abs(dx) < 8) return;
+      dragged.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    store.heroFlip.dragging = true;
+    store.heroFlip.turn = d.from + (dx / d.width) * 1.1;
+  };
+  const onEnd = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || !dragged.current) return;
+    // Past roughly a quarter of the way counts as "turn it over".
+    const flip = store.heroFlip;
+    const moved = flip.turn - d.from;
+    flip.turn = Math.round(flip.turn + Math.sign(moved) * 0.25);
+    flip.dragging = false;
+  };
+  const onClick = () => {
+    if (dragged.current) {
+      dragged.current = false;
+      return;
+    }
+    const flip = store.heroFlip;
+    flip.turn = Math.round(flip.turn ?? flip.now) + 1;
+  };
+
+  return (
+    <button
+      type="button"
+      className="hero__flip"
+      aria-label={t("home.flipLabel")}
+      data-cursor={t("home.flipCursor")}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onEnd}
+      onPointerCancel={onEnd}
+      onClick={onClick}
+    >
+      {hint && (
+        <motion.span
+          className="hero__flip-hint"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.1, duration: 0.8, ease: EASE }}
+        >
+          <Icon name="flip" /> {t("home.flip")}
+        </motion.span>
+      )}
+    </button>
+  );
+}
+
+function HeroContent({ fade, lift, flipHint = false }) {
   const { t, L } = useLang();
   const { enabled } = useStage();
   return (
@@ -215,6 +291,7 @@ function HeroContent({ fade, lift }) {
             <div className="hero__stage">
               <Slot name="home-logo" className="hero__slot" />
               <HeroChips />
+              <HeroFlip hint={flipHint} />
             </div>
           ) : (
             <motion.div
@@ -265,7 +342,7 @@ function FlatHero() {
   const lift = useTransform(scrollYProgress, [0, 1], [0, -60]);
   return (
     <div ref={ref}>
-      <HeroContent fade={fade} lift={lift} />
+      <HeroContent fade={fade} lift={lift} flipHint />
     </div>
   );
 }

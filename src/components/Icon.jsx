@@ -32,6 +32,7 @@ import {
   FiClock,
   FiZoomIn,
   FiZoomOut,
+  FiRefreshCw,
 } from "react-icons/fi";
 import { LuGraduationCap, LuFlaskConical, LuBadgeCheck } from "react-icons/lu";
 
@@ -66,6 +67,7 @@ const map = {
   clock: FiClock,
   zoomIn: FiZoomIn,
   zoomOut: FiZoomOut,
+  flip: FiRefreshCw,
   school: LuGraduationCap,
   research: LuFlaskConical,
   badge: LuBadgeCheck,

@@ -9,17 +9,30 @@ import { store } from "../three/store";
  */
 let lenis = null;
 let locks = 0;
+let lastTick = -1;
+
+/*
+ * Advance the scroll once per frame. Called by our own loop and, first thing in
+ * its frame, by the 3D stage — whichever runs first — so the page and the
+ * objects drawn on top of it always use the same scroll position.
+ */
+export function tickScroll() {
+  const now = document.timeline?.currentTime ?? performance.now();
+  if (!lenis || now === lastTick) return;
+  lastTick = now;
+  lenis.raf(now);
+}
 
 export function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+    lenis = new Lenis({ lerp: 0.125, smoothWheel: true, wheelMultiplier: 1 });
     lenis.on("scroll", (l) => {
       store.velocity = l.velocity;
     });
     let id;
-    const raf = (time) => {
-      lenis.raf(time);
+    const raf = () => {
+      tickScroll();
       id = requestAnimationFrame(raf);
     };
     id = requestAnimationFrame(raf);

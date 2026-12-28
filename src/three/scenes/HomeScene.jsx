@@ -1,8 +1,9 @@
 import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Anchored } from "../lib";
-import { get } from "../store";
-import { craft, journey } from "../story";
+import { springTo } from "../math";
+import { get, store } from "../store";
+import { craft, heroTurn, journey } from "../story";
 import LogoMark from "../objects/LogoMark";
 import Globe from "../objects/Globe";
 import Laptop from "../objects/Laptop";
@@ -20,12 +21,29 @@ export default function HomeScene({ theme }) {
   const logoGroup = useRef();
   const screens = useMemo(() => projects.filter((p) => p.featured).map((p) => p.image), []);
 
-  useFrame(() => {
+  useFrame((_, dt) => {
     Object.assign(globe.current, journey(get("home-journey").pin));
     const c = craft(get("home-craft").pin, screens.length);
     Object.assign(laptop.current, c);
-    // The logo makes a half turn as the intro scrolls away.
-    if (logoGroup.current) logoGroup.current.rotation.y = get("home-intro").pin * Math.PI * 0.9;
+    const logo = logoGroup.current;
+    if (!logo) return;
+    // Scrolling turns the logo to the photo: over the pinned intro on laptops,
+    // over a short scroll on phones (which have no pinned intro).
+    const intro = get("home-intro");
+    const slot = get("home-logo");
+    const byScroll = intro.present ? intro.pin * 0.9 : heroTurn(window.scrollY, slot.top + window.scrollY + slot.h);
+    const flip = store.heroFlip;
+    if (flip.turn !== null && !flip.dragging && Math.abs(flip.now - flip.turn) < 0.02) {
+      // Settled on the face scrolling would show anyway → let scrolling take over again.
+      const photo = Math.abs(flip.turn % 2) === 1;
+      if (photo ? byScroll > 0.88 : byScroll < 0.02) {
+        flip.now -= 2 * Math.round((flip.now - byScroll) / 2);
+        flip.turn = null;
+      }
+    }
+    if (flip.turn === null) springTo(flip, byScroll, intro.present ? 12 : 5, 1.6, dt);
+    else springTo(flip, flip.turn, flip.dragging ? 9 : 2.8, 0.8, dt); // by hand: slow and smooth
+    logo.rotation.y = flip.now * Math.PI;
   });
 
   return (

@@ -46,7 +46,8 @@ function activeSlot(names) {
 }
 
 /*
- * Group that glides to (and scales into) one or more DOM slots.
+ * Group that sits exactly on a DOM slot (so it scrolls with the page, without
+ * trailing behind) and glides across only when it changes to another slot.
  * `fill` = fraction of the slot the 1×1 object should occupy.
  * `presence` (0..1, ref) lets scenes fade an object in/out by scale.
  */
@@ -54,7 +55,8 @@ export function Anchored({ slot, fill = 0.9, lambda = 7, presence, children, ...
   const ref = useRef();
   const { viewport, size } = useThree();
   const names = useMemo(() => (Array.isArray(slot) ? slot : [slot]), [slot]);
-  const first = useRef(true);
+  const current = useRef(null); // slot we're attached to
+  const offset = useRef({ x: 0, y: 0 }); // remaining glide from the previous slot
 
   useFrame((_, dt) => {
     const g = ref.current;
@@ -70,17 +72,20 @@ export function Anchored({ slot, fill = 0.9, lambda = 7, presence, children, ...
       ty = w.y;
       ts = w.s * fill * (presence ? presence.current : 1);
     }
-    if (first.current && r) {
+    const o = offset.current;
+    if (r && r !== current.current) {
       // Don't fly in from the origin on first frame — start in place.
-      g.position.set(tx, ty, 0);
-      first.current = false;
+      o.x = current.current ? g.position.x - tx : 0;
+      o.y = current.current ? g.position.y - ty : 0;
+      current.current = r;
     }
-    g.position.x = damp(g.position.x, tx, lambda, dt);
-    g.position.y = damp(g.position.y, ty, lambda, dt);
+    o.x = damp(o.x, 0, lambda, dt);
+    o.y = damp(o.y, 0, lambda, dt);
+    g.position.set(tx + o.x, ty + o.y, 0);
     const s = damp(g.scale.x, ts, lambda * 0.8, dt);
     g.scale.setScalar(s);
-    // Skip drawing when invisible or far off screen.
-    g.visible = s > 0.002 && Math.abs(g.position.y) < vp.height * 1.6;
+    // Skip drawing when invisible or off screen (`s` = generous margin for its size).
+    g.visible = s > 0.002 && Math.abs(g.position.y) < vp.height / 2 + s;
   });
 
   return (

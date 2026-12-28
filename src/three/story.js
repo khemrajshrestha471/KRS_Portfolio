@@ -5,6 +5,12 @@ import { clamp, mix, range, smooth } from "./math";
  * so text and objects always agree. Inputs are chapter `pin` progress 0..1.
  */
 
+/*
+ * Home · Hero on phones: 0 = logo, 1 = photo. `bottom` is where the tile ends
+ * on the unscrolled page; the turn is done while most of it is still on screen.
+ */
+export const heroTurn = (scrollY, bottom) => smooth(scrollY, bottom * 0.03, bottom * 0.3);
+
 /* Home · Journey: Kathmandu → Karlsruhe, then the countries light up. */
 export function journey(pin) {
   const fly = smooth(pin, 0.08, 0.62);

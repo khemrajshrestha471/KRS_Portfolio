@@ -10,6 +10,9 @@ export const store = {
   tracked: new Map(), // name -> { el, rect: {...} } for chapters & slots
   events: new Set(), // one-shot events, e.g. "message-sent"
   ui: { skillTab: 0 }, // small bits of page UI state the scenes react to
+  // Rotation of the hero tile in half turns (even = logo, odd = photo).
+  // `turn` is where the visitor dragged/tapped it to; null = scrolling decides.
+  heroFlip: { now: 0, v: 0, turn: null, dragging: false },
   quality: "high", // current render tier: low | mid | high
 };
 

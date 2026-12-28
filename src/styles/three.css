@@ -4,6 +4,10 @@
 .stage {
   position: fixed;
   inset: 0;
+  /* Phones: don't resize the canvas each time the address bar slides in or out */
+  bottom: auto;
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
   animation: stage-in 1.2s var(--ease-out) both;
@@ -69,6 +73,32 @@ html.has-3d .bg__blob { opacity: calc(var(--blob-opacity) * 0.55); }
 
 .hero__slot { position: absolute; inset: 0; }
 
+/* The whole tile can be dragged or tapped to turn it; phones also get a small hint */
+.hero__flip {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y; /* sideways drags turn the tile, vertical ones still scroll */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero__flip-hint {
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
 /* =========================================================
    Home · story chapters (journey, craft)
    ========================================================= */
@@ -131,8 +161,6 @@ html.has-3d .bg__blob { opacity: calc(var(--blob-opacity) * 0.55); }
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   font-size: 0.85rem;
   opacity: 0.25;
   filter: grayscale(1);
@@ -185,8 +213,6 @@ html.has-3d .bg__blob { opacity: calc(var(--blob-opacity) * 0.55); }
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .craft__card .btn { justify-self: start; margin-top: 4px; }

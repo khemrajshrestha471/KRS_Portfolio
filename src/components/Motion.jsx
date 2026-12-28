@@ -4,14 +4,14 @@ import { useLang } from "../i18n/LanguageContext";
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-/* Fade + rise + un-blur when scrolled into view. */
+/* Fade + rise when scrolled into view (no blur: animating it repaints every frame mid-scroll). */
 export function Reveal({ children, delay = 0, y = 32, as = "div", className, once = true, ...rest }) {
   const Comp = motion[as];
   return (
     <Comp
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{ duration: 0.9, ease: EASE, delay }}
       {...rest}
@@ -39,8 +39,8 @@ export function Stagger({ children, className, stagger = 0.08, delay = 0, as = "
 }
 
 export const itemVariants = {
-  hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
 export function StaggerItem({ children, className, as = "div", ...rest }) {
